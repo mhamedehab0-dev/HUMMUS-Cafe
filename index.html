@@ -45,6 +45,31 @@
 .filter,.add,.cartbtn,.button{transition:transform .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
 .filter:active,.add:active,.cartbtn:active,.button:active{transform:scale(.97)}
 
+
+/* Responsive image containment: keep every visual inside the mobile layout */
+@media(max-width:650px){
+  .heroart{width:100%;max-width:100%;min-width:0;overflow:hidden;border-radius:8px}
+  .heroart img{display:block;width:100%;height:auto;max-height:250px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+  .stamp{z-index:2;left:8px;bottom:8px;width:76px;height:76px;font-size:12px}
+  .feature{min-width:0;overflow:hidden}
+  .feature>img{display:block;width:100%;height:auto;max-height:230px;aspect-ratio:16/10;object-fit:cover}
+  .grid,.bakery .grid{min-width:0}
+  .product{min-width:0;border-radius:8px}
+  .product img,.bakery .product img{display:block;width:100%;height:auto;max-height:185px;aspect-ratio:4/3;object-fit:cover}
+  .productinfo{min-width:0}
+  .product h3{overflow-wrap:anywhere}
+  .storyimage{width:100%;max-width:100%;overflow:hidden;border-radius:8px}
+  .storyimage img{display:block;width:100%;height:auto;max-height:220px;aspect-ratio:4/3;object-fit:contain}
+  .wrap,section,.featuretext{min-width:0}
+}
+@media(max-width:390px){
+  .heroart img{max-height:220px}
+  .product img,.bakery .product img{max-height:190px}
+  .feature>img{max-height:205px}
+  .storyimage img{max-height:195px}
+  .stamp{left:7px;bottom:7px;width:68px;height:68px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
