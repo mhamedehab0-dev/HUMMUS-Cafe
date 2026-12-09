@@ -148,8 +148,10 @@ ar:{top:'قهوة حلوة وصحبة أحلى — للحظاتك الصغيرة
 function applyLanguage(){
  const t=languageCopy[siteLang],ar=siteLang==='ar';
  document.documentElement.lang=siteLang;document.documentElement.dir=ar?'rtl':'ltr';document.body.classList.toggle('rtl',ar);
+ document.title=ar?'حمص — قهوة ومخبوزات وحاجات حلوة':'HUMMUS — Coffee, without the ordinary.';document.querySelector('meta[name="description"]').content=ar?'حمص — قهوة ومخبوزات ونكهات مختلفة ولحظات حلوة.':'HUMMUS — coffee, small rituals, and good things baked daily.';
  document.querySelector('#langToggle').textContent=ar?'English':'عربي';
  document.querySelector('.topline').textContent=t.top;
+ document.querySelector('.marquee').setAttribute('aria-label',ar?'شعار كافيه حمص':'HUMMUS café motto');document.querySelector('.marquee span').innerHTML=ar?'قهوة للفضوليين <b>✳</b> مخبوزات بحب <b>✳</b> خليك شوية كمان <b>✳</b> قهوة للفضوليين <b>✳</b> مخبوزات بحب <b>✳</b> خليك شوية كمان <b>✳</b>':'COFFEE FOR THE CURIOUS <b>✳</b> BAKED WITH FEELING <b>✳</b> STAY A LITTLE LONGER <b>✳</b> COFFEE FOR THE CURIOUS <b>✳</b> BAKED WITH FEELING <b>✳</b> STAY A LITTLE LONGER <b>✳</b>';
  document.querySelector('.nav .brandcopy small').textContent=t.tag;
  const nav=document.querySelectorAll('.navlinks a'),mobile=document.querySelectorAll('.mobilemenu a');
  [t.menu,t.signature,t.bakery,t.story].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;if(mobile[i])mobile[i].textContent=v});
@@ -164,6 +166,7 @@ function applyLanguage(){
  document.querySelector('.footer p').innerHTML=t.footdesc;document.querySelector('.footerlinks a:last-child').textContent=t.back;
  document.querySelector('.drawerhead h2').textContent=t.bagtitle;document.querySelector('.total span:first-child').textContent=t.total;document.querySelector('#cartnote').textContent=t.note;
  document.querySelector('#cartopen').innerHTML=t.bag+' <span id="cartcount">'+Object.values(bag).reduce((n,q)=>n+q,0)+'</span> ↗';
+ document.querySelector('#cartopen').setAttribute('aria-label',ar?'فتح السلة':'Open shopping basket');document.querySelector('#menuToggle').setAttribute('aria-label',ar?'فتح القائمة':'Open navigation');document.querySelector('.copyright').textContent=ar?'© 2026 حمص — موقع تجريبي. السلة للمعاينة فقط ولا يتم إرسال طلبات.':'© 2026 HUMMUS — Concept website. Demo basket only; no real orders are submitted.';
  document.querySelector('.stamp').innerHTML=ar?'خد وقتك<br>اشرب براحتك<br>كررها':'slow down<br>sip well<br>repeat';
  renderDrinks();renderBakery();renderBag();
 }
