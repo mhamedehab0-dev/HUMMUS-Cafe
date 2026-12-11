@@ -124,7 +124,7 @@ section{padding:105px 0}.sectionhead{align-items:end;margin-bottom:36px}.section
 .copy-fallback{position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none}
 .product.image-missing{grid-template-columns:minmax(0,1fr)}
 
-/* HUMMUS visual refinement: photographic cup, natural steam and clearer type hierarchy */
+/* HUMMUS visual refinement: refined typography and a single moving latte cup */
 :root{--display:"Manrope","Cairo",sans-serif;--sans:"DM Sans","Cairo",sans-serif}
 body,button,input,textarea,select{font-family:var(--sans)}
 body{font-weight:400;letter-spacing:-.012em;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -141,14 +141,14 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 .photo-cup>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(238,210,178,.16);box-shadow:0 32px 72px rgba(0,0,0,.42);filter:saturate(.94) contrast(1.04)}
 .photo-cup .steam-overlay{position:absolute;z-index:2;top:16%;left:50%;width:52%;height:auto;overflow:visible;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 5px rgba(255,237,214,.18))}
 .photo-cup .steam-line{fill:none;stroke:rgba(255,244,225,.82);stroke-width:3.2;stroke-linecap:round;opacity:0;animation:photoSteam 3.5s ease-in-out infinite}
-.photo-cup .steam-two{animation-delay:1.15s}
-.photo-cup .steam-three{animation-delay:2.25s}
-@keyframes photoSteam{0%{opacity:0;transform:translate3d(0,10px,0) scale(.92)}22%{opacity:.68}68%{opacity:.34}100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.08)}}
+
+
+
 
 .product img[src*="15023076"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
-@media(max-width:900px){.hero-cup.photo-cup{width:min(100%,430px)}.journey-cup.photo-cup{width:min(100%,410px)}}
-@media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.hero h1{letter-spacing:-.055em;line-height:.94}}
-@media(prefers-reduced-motion:reduce){.photo-cup .steam-line{animation:none;opacity:.28;transform:none}}
+
+@media(max-width:760px){.hero h1{letter-spacing:-.055em;line-height:.94}}
+@media(prefers-reduced-motion:reduce){}
 
 /* Keep the signature latte/matcha-style visual neatly inside its panel */
 #signature{overflow:hidden;min-width:0}
@@ -162,3 +162,10 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
  .product.product-pistachio>img{width:86px!important;height:86px!important;max-height:86px!important;object-fit:cover;object-position:center 48%}
  .storyimage img.story-eating-art{width:100%;height:auto;max-height:none;aspect-ratio:10/7;object-fit:contain}
 }
+
+/* The latte is an isolated cup illustration, not a background photograph. */
+.hero-cup{width:min(100%,500px);filter:drop-shadow(0 42px 36px rgba(0,0,0,.42))}
+.journey-cup{width:min(100%,440px);filter:drop-shadow(0 38px 34px rgba(0,0,0,.4))}
+.hero-cup svg,.journey-cup svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-cup .steam-path,.journey-cup .steam-path{animation:steam 3.7s ease-in-out infinite;transform-origin:center;opacity:0}
+@media(max-width:700px){.hero-cup{width:min(92vw,390px)}.journey-cup{width:min(78vw,310px)}.hero h1{letter-spacing:-.055em;line-height:.94}}
