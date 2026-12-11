@@ -1,8 +1,5 @@
 Photo credits
 =============
-- assets/latte-cup-photo.jpg — Callum Mullin, Unsplash. “A cup of coffee with latte art on a saucer.”
-  https://unsplash.com/photos/a-cup-of-coffee-with-latte-art-on-a-saucer-rBDCQg31PmU
-  Unsplash License: https://unsplash.com/license
-- assets/honey-latte-photo.jpg — Julissa Helmuth, Pexels. “Cup of Coffee Beside a Jar of Honey.”
+- Hummus Honey Latte photograph — Julissa Helmuth, Pexels. “Cup of Coffee Beside a Jar of Honey.”
   https://www.pexels.com/photo/cup-of-coffee-beside-a-jar-of-honey-15023076/
   Pexels License: https://www.pexels.com/license/
