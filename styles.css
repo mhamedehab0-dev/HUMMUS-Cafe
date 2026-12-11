@@ -458,3 +458,23 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 @media(max-width:700px){
   .journey-cup-3d>.latte-webgl-canvas{max-width:100%}
 }
+
+
+/* True 3D latte stage: keep the WebGL canvas aligned to the cup frame. */
+.journey-cup-3d{
+  position:relative;
+  isolation:isolate;
+}
+.journey-cup-3d>.latte-webgl-canvas{
+  visibility:hidden;
+  z-index:1;
+}
+.journey-cup-3d.webgl-ready>.latte-webgl-canvas{
+  visibility:visible;
+}
+.journey-visual{
+  opacity:.94;
+}
+@media(max-width:700px){
+  .journey-visual{opacity:.92}
+}
