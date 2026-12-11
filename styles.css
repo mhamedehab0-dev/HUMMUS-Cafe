@@ -145,7 +145,7 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 .photo-cup .steam-three{animation-delay:2.25s}
 @keyframes photoSteam{0%{opacity:0;transform:translate3d(0,10px,0) scale(.92)}22%{opacity:.68}68%{opacity:.34}100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.08)}}
 .product.product-matcha-scale>img{display:block;width:calc(100% - 28px)!important;height:218px!important;max-height:none!important;margin:14px auto 0;object-fit:cover;object-position:center 48%;border-radius:3px}
-.product img[src*="honey-latte-photo"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
+.product img[src*="15023076"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
 @media(max-width:900px){.hero-cup.photo-cup{width:min(100%,430px)}.journey-cup.photo-cup{width:min(100%,410px)}}
 @media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.product.product-matcha-scale>img{width:calc(100% - 24px)!important;height:190px!important}.hero h1{letter-spacing:-.055em;line-height:.94}}
 @media(prefers-reduced-motion:reduce){.photo-cup .steam-line{animation:none;opacity:.28;transform:none}}
