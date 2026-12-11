@@ -522,3 +522,76 @@ body.rtl .mobilemenu a{direction:rtl;text-align:right;font-size:14px;letter-spac
   .journey-cup{transform:none!important;will-change:auto}
   .day-step{opacity:1!important;transform:none!important}
 }
+
+
+/* 360-degree cup choreography: centered behind the four-step story. */
+.journey-layout{position:relative;isolation:isolate}
+.journey-visual{
+  z-index:1;
+  justify-content:center;
+  opacity:.82;
+}
+.journey-cup-3d{
+  width:min(74%,640px);
+  margin-inline:auto;
+  position:relative;
+  z-index:1;
+}
+.journey-cup-3d>.latte-webgl-canvas{z-index:1}
+.journey-steps{
+  position:relative;
+  z-index:3;
+  width:min(78%,840px);
+  margin-inline-end:auto;
+}
+.day-step{
+  position:relative;
+  z-index:3;
+  isolation:isolate;
+}
+.day-step::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:10px auto 10px -16px;
+  width:min(100%,520px);
+  border-radius:5px;
+  background:linear-gradient(90deg,rgba(22,12,7,.76) 0%,rgba(22,12,7,.58) 72%,rgba(22,12,7,0) 100%);
+  opacity:.28;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+.day-step.active::before{opacity:.72}
+.day-step h3,.day-step p,.day-step .step-no,.day-step .time{
+  position:relative;
+  z-index:1;
+  text-shadow:0 2px 14px rgba(12,6,3,.96),0 0 26px rgba(12,6,3,.66);
+}
+.journey-caption{z-index:1;pointer-events:none}
+
+@media(max-width:700px){
+  .journey-visual{
+    justify-content:center;
+    opacity:.72;
+  }
+  .journey-cup-3d{
+    width:min(88vw,420px);
+    margin-inline:auto;
+  }
+  .journey-steps{width:100%}
+  .day-step::before{
+    inset:8px -8px;
+    width:auto;
+    background:linear-gradient(90deg,rgba(22,12,7,.82),rgba(22,12,7,.56) 76%,rgba(22,12,7,.18));
+    opacity:.52;
+  }
+  body.rtl .day-step::before{
+    background:linear-gradient(270deg,rgba(22,12,7,.82),rgba(22,12,7,.56) 76%,rgba(22,12,7,.18));
+  }
+  .day-step.active::before{opacity:.82}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .journey-visual{opacity:.34}
+  .day-step::before{opacity:.72}
+}
