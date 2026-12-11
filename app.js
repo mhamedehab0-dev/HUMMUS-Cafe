@@ -8,7 +8,7 @@ const drinks=[
 {name:'Spanish Latte',cat:'Iced',price:145,desc:'Sweetened milk and a coffee kick.',img:'spanishlatte.webp'},
 {name:'Cold Brew',cat:'Iced',price:135,desc:'Slow-steeped, smooth, refreshing.',img:'coldbrew.webp'},
 {name:'Pistachio Cloud',cat:'Signature',price:165,desc:'Pistachio, espresso, and a soft cloud.',img:'pistachio.webp'},
-{name:'Hummus Honey Latte',cat:'Signature',price:175,desc:'Honey warmth with a sesame-inspired twist.',img:'honey-latte.svg'},
+{name:'Hummus Honey Latte',cat:'Signature',price:175,desc:'Honey warmth with a sesame-inspired twist.',img:'https://images.pexels.com/photos/15023076/pexels-photo-15023076.jpeg?auto=compress&cs=tinysrgb&w=1400'},
 {name:'Sesame Mocha',cat:'Signature',price:170,desc:'Chocolate, coffee, and toasted sesame notes.',img:'mocha.webp'}];
 const bakery=[{name:'Butter Croissant',price:110,desc:'Golden layers, classic buttery finish.',img:'plain-croissant.webp'},{name:'Cheese Croissant',price:160,desc:'Savory, flaky, and warm.',img:'cheese-pastry.webp'},{name:'Chocolate Croissant',price:170,desc:'A soft center of rich chocolate.',img:'chocolate-croissant-new.webp'},{name:'Cinnamon Roll',price:145,desc:'Swirls of cinnamon and sweet comfort.',img:'cinnamon-roll-new.webp'}];
 const grid=document.querySelector('#drinkgrid'),bakerygrid=document.querySelector('#bakerygrid');
