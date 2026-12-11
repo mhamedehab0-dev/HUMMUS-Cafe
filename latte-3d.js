@@ -496,6 +496,16 @@
     lastTime = 0;
   }
 
+  // Compile the first frame before revealing WebGL. This avoids a brief
+  // low-quality/unfinished-looking frame while mobile GPUs prepare shaders.
+  if (typeof renderer.compileAsync === 'function') {
+    try {
+      await renderer.compileAsync(scene, camera);
+    } catch (error) {
+      console.warn('HUMMUS 3D latte: shader pre-compilation was unavailable; continuing with the normal renderer.', error);
+    }
+  }
+
   resize();
   render(0);
   mount.classList.add('webgl-ready');
@@ -547,15 +557,8 @@
   });
   };
 
-  if ('IntersectionObserver' in window) {
-    const lazyObserver = new IntersectionObserver((entries, observer) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        observer.disconnect();
-        boot3D();
-      }
-    }, { rootMargin: '280px 0px' });
-    lazyObserver.observe(mount);
-  } else {
-    boot3D();
-  }
+  // Start preparing the cup immediately. The animation loop itself remains
+  // visibility-aware, so rendering pauses while this section is off-screen.
+  // This removes the visible CSS-cup -> WebGL-cup swap when visitors reach it.
+  boot3D();
 })();
