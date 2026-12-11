@@ -373,8 +373,6 @@
   addSteam(0.02, 2.72, 1.8);
   addSteam(0.48, 2.54, 3.35);
 
-  const clock = new THREE.Clock();
-
   function resize() {
     const rect = mount.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width));
