@@ -1,8 +1,15 @@
-import * as THREE from './assets/vendor/three.module.js';
-
 (() => {
   const mount = document.querySelector('#journeyCup');
   if (!mount) return;
+
+  const boot3D = async () => {
+    let THREE;
+    try {
+      THREE = await import('./assets/vendor/three.module.js');
+    } catch (error) {
+      console.warn('HUMMUS 3D latte: the local 3D engine could not be loaded; using the CSS fallback.', error);
+      return;
+    }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
@@ -457,4 +464,17 @@ import * as THREE from './assets/vendor/three.module.js';
     mount.classList.remove('webgl-ready');
     stop();
   }, { once: true });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const lazyObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        boot3D();
+      }
+    }, { rootMargin: '280px 0px' });
+    lazyObserver.observe(mount);
+  } else {
+    boot3D();
+  }
 })();
