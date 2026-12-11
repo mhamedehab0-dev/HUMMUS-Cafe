@@ -259,3 +259,177 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 @media(prefers-reduced-motion:reduce){
   .latte-cup,.cup-body,.latte-steam i{animation:none!important}
 }
+
+
+/* 3D latte cup refinement — sculpted ceramic, visible handle depth and rosetta art */
+.journey-cup-3d{
+  perspective:1450px;
+  perspective-origin:50% 44%;
+  transform-style:preserve-3d;
+}
+.latte-cup{
+  isolation:isolate;
+  width:clamp(235px,31vw,370px);
+  height:clamp(255px,35vw,395px);
+  transform-style:preserve-3d;
+  animation:latte-float 5.8s ease-in-out infinite,latte-full-turn 22s linear infinite;
+  will-change:transform;
+}
+.cup-handle{
+  position:absolute;
+  top:25%;
+  right:-1%;
+  width:37%;
+  height:42%;
+  border:clamp(15px,2.2vw,25px) solid #e8d8c4;
+  border-left-color:#a88e73;
+  border-bottom-color:#c9b397;
+  border-radius:0 52% 52% 0;
+  background:transparent;
+  box-shadow:inset -7px 0 10px #fff9,7px 8px 16px #0006,0 2px 2px #fff5;
+  transform:translateZ(-24px) rotateY(-12deg);
+  z-index:0;
+}
+.cup-body{
+  position:relative;
+  width:76%;
+  height:75%;
+  border-radius:14% 14% 29% 29% / 11% 11% 23% 23%;
+  background:
+    radial-gradient(ellipse at 30% 24%,#ffffffa8 0,transparent 37%),
+    linear-gradient(92deg,#78614d 0%,#b9a187 6%,#f1e2ce 17%,#fff8eb 31%,#e1ccb1 56%,#fff3e2 74%,#b49a7e 91%,#685441 100%);
+  border:1px solid #f5e5d0;
+  box-shadow:
+    inset 13px 0 20px #fff8,
+    inset -17px 0 25px #4e392d55,
+    inset 0 -13px 20px #8f725333,
+    0 30px 42px #0008;
+  transform:translateZ(9px);
+  transform-style:preserve-3d;
+  animation:none;
+  z-index:2;
+}
+.cup-body:before{
+  content:"";
+  position:absolute;
+  top:1%;
+  left:3%;
+  width:94%;
+  height:10%;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fffdf7 0%,#dfd0bc 58%,#9d856b 100%);
+  box-shadow:0 3px 6px #3a251766,inset 0 2px 3px #fff;
+  z-index:3;
+}
+.cup-body:after{
+  content:"";
+  position:absolute;
+  top:17%;
+  left:13%;
+  width:13%;
+  height:58%;
+  border-radius:50%;
+  background:linear-gradient(90deg,transparent,#fff9,#fff1,transparent);
+  filter:blur(5px);
+  transform:translateZ(5px);
+  pointer-events:none;
+  z-index:6;
+}
+.cup-rim{
+  position:absolute;
+  top:2%;
+  left:6%;
+  width:88%;
+  height:16%;
+  border:3px solid #d4c0a5;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 38%,#fff8e9 0 3%,#a45f36 7%,#542b1b 72%,#28140e 100%);
+  box-shadow:inset 0 3px 6px #2b170eaa,0 2px 3px #fff9;
+  transform:translateZ(12px);
+  z-index:4;
+}
+.latte-surface{
+  position:absolute;
+  top:3.6%;
+  left:13%;
+  width:74%;
+  height:12.2%;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%,#d9a878 0 25%,#8e4e2d 49%,#512a19 78%,#2b160f 100%);
+  border:1px solid #f2ddbf;
+  box-shadow:inset 0 2px 4px #2c150eaa,0 0 0 1px #fff5;
+  transform:translateZ(17px);
+  z-index:5;
+}
+.latte-artwork{
+  display:block;
+  width:72%;
+  height:88%;
+  overflow:visible;
+  opacity:.98;
+  transform:rotate(-4deg) translateZ(2px);
+  filter:drop-shadow(0 1px 1px #552c1b99);
+}
+.latte-art-leaves{transform-origin:80px 46px}
+.latte-art-stem{opacity:.96}
+.cup-foot{
+  position:absolute;
+  bottom:9%;
+  left:21%;
+  width:58%;
+  height:8%;
+  border:2px solid #a99277;
+  border-top-color:#fff5e8;
+  border-radius:50%;
+  background:linear-gradient(90deg,#806b55,#fff5e7 28%,#d1bea5 66%,#695643);
+  box-shadow:0 12px 20px #0007,inset 0 2px 4px #fff9;
+  transform:translateZ(5px);
+  z-index:2;
+}
+.cup-foot:after{
+  content:"";
+  position:absolute;
+  inset:28% 8%;
+  border-radius:50%;
+  background:linear-gradient(90deg,#78634e,#f3e4d0 45%,#8b735a);
+  opacity:.65;
+}
+.cup-glint{
+  position:absolute;
+  top:19%;
+  left:15%;
+  width:9%;
+  height:55%;
+  border-radius:50%;
+  background:linear-gradient(90deg,transparent,#fff9,transparent);
+  filter:blur(5px);
+  transform:translateZ(15px);
+  z-index:7;
+  pointer-events:none;
+}
+.latte-steam{z-index:3}
+.latte-steam i{
+  border-left:3px solid #fff0d9c7;
+  box-shadow:0 0 8px #f8e9d455;
+  filter:blur(1.4px);
+}
+.journey-visual{opacity:.68}
+@keyframes latte-full-turn{
+  from{transform:rotateX(6deg) rotateY(0deg) rotateZ(-1deg)}
+  to{transform:rotateX(6deg) rotateY(360deg) rotateZ(-1deg)}
+}
+@media(max-width:700px){
+  .latte-cup{width:clamp(220px,68vw,285px);height:clamp(240px,73vw,305px)}
+  .journey-visual{opacity:.58}
+  .cup-handle{border-width:16px}
+  .journey-caption{z-index:3}
+}
+@media(prefers-reduced-motion:reduce){
+  .latte-cup,.cup-body,.latte-steam i{animation:none!important}
+  .latte-cup{transform:rotateX(6deg) rotateY(-14deg)}
+}
