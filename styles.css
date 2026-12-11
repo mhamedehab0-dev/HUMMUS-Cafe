@@ -501,3 +501,24 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
     filter:drop-shadow(0 18px 20px rgba(0,0,0,.2));
   }
 }
+
+
+/* Final accessibility and responsive polish. */
+.nav{position:relative}
+.mobilemenu{top:calc(100% + 8px);left:0;right:0;width:auto;max-width:none;z-index:40;border-radius:6px}
+.mobilemenu a{display:block;padding:10px 12px;border-radius:3px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:background-color .2s,color .2s}
+.mobilemenu a:hover{background:#e8dfd1;color:#8b482d}
+body.rtl .mobilemenu a{direction:rtl;text-align:right;font-size:14px;letter-spacing:0}
+:where(a,button,[role="button"]):focus-visible{outline:2px solid #e6aa70;outline-offset:4px}
+.latte-art-heart{filter:drop-shadow(0 1px 1px rgba(90,48,26,.22))}
+.latte-art-heart-shine{pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .marquee span{animation:none!important;transform:none!important}
+  .journey-visual{position:relative;top:auto;height:40vh;min-height:280px;margin:0 0 20px;opacity:.9}
+  .journey-cup{transform:none!important;will-change:auto}
+  .day-step{opacity:1!important;transform:none!important}
+}
