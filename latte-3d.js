@@ -448,8 +448,9 @@
 
     if (!reducedMotion.matches) {
       const scrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
-      const idleTurn = Math.sin(elapsed * 0.32) * 0.12;
-      cup.rotation.y = -0.22 + THREE.MathUtils.degToRad(scrollTurn) + idleTurn;
+      const scrollRotation = THREE.MathUtils.degToRad(scrollTurn);
+      const idleRotation = elapsed * (Math.PI * 2 / 22);
+      cup.rotation.y = -0.22 + scrollRotation + idleRotation;
       cup.rotation.x = 0.035 + Math.sin(elapsed * 0.65) * 0.025;
       cup.position.y = Math.sin(elapsed * 0.88) * 0.065;
 
