@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+<title id="title">A little hummus ritual</title>
+<desc id="desc">A café guest dips pita into hummus, lifts it, and takes a bite in a looping pixel-art animation.</desc>
+<style>
+*{shape-rendering:crispEdges}
+.boy-arm{transform-box:view-box;transform-origin:42% 55.7%;animation:dipAndEat 5.2s cubic-bezier(.4,0,.2,1) infinite}
+.boy-head{transform-box:view-box;transform-origin:52% 43%;animation:smallNod 5.2s ease-in-out infinite}
+.pita-bite{transform-box:fill-box;transform-origin:center;animation:takeBite 5.2s ease-in-out infinite}
+.hummus-ripple{transform-box:fill-box;transform-origin:center;animation:ripple 5.2s ease-out infinite}
+.crumb{animation:crumb 5.2s ease-in-out infinite}
+@keyframes dipAndEat{0%,8%{transform:rotate(8deg)}20%{transform:rotate(2deg)}30%{transform:rotate(-18deg)}43%,53%{transform:rotate(-62deg)}60%{transform:rotate(-62deg)}68%{transform:rotate(-42deg)}84%{transform:rotate(2deg)}94%,100%{transform:rotate(8deg)}}
+@keyframes smallNod{0%,35%,100%{transform:rotate(0deg) translateY(0)}47%,61%{transform:rotate(-2deg) translateY(3px)}69%{transform:rotate(1deg) translateY(1px)}}
+@keyframes takeBite{0%,43%{opacity:1;transform:scale(1)}49%,61%{opacity:0;transform:scale(.15)}68%,100%{opacity:1;transform:scale(1)}}
+@keyframes ripple{0%,15%,100%{opacity:0;transform:scale(.7)}23%{opacity:.75;transform:scale(1.05)}31%{opacity:0;transform:scale(1.35)}}
+@keyframes crumb{0%,44%,65%,100%{opacity:0;transform:translate(0,0)}48%{opacity:1}58%{opacity:0;transform:translate(15px,-20px)}}
+@media(prefers-reduced-motion:reduce){.boy-arm,.boy-head,.pita-bite,.hummus-ripple,.crumb{animation:none!important}.boy-arm{transform:rotate(-42deg)}.pita-bite{opacity:.5}}
+</style>
+<rect width="1000" height="700" fill="#c78349"/>
+<path d="M0 90H1000M0 180H1000M0 270H1000M0 360H1000M0 450H1000" stroke="#a96335" stroke-width="7" opacity=".45"/>
+<path d="M115 0V90M310 90V180M170 180V270M390 270V360M120 360V450M340 450V540M740 0V90M900 90V180M680 180V270M870 270V360M760 360V450" stroke="#a96335" stroke-width="7" opacity=".36"/>
+<rect x="24" y="35" width="192" height="385" fill="#4b2c21" stroke="#623a28" stroke-width="12"/>
+<rect x="39" y="50" width="162" height="355" fill="#f2c17b"/>
+<path d="M48 320L125 130 200 320V398H48Z" fill="#dda05c" opacity=".55"/>
+<path d="M120 50V405M40 230H200" stroke="#75452d" stroke-width="13"/>
+<path d="M315 0V95" stroke="#4b2b20" stroke-width="10"/>
+<path d="M270 100H360L342 148H288Z" fill="#4b2c20"/>
+<path d="M286 148H344L326 177H304Z" fill="#f8d38f"/>
+<rect x="635" y="46" width="328" height="153" rx="5" fill="#4a271c" stroke="#6c3c27" stroke-width="12"/>
+<rect x="652" y="62" width="294" height="120" fill="none" stroke="#c98b4e" stroke-width="4"/>
+<text x="800" y="119" fill="#e9b36d" font-family="Georgia,serif" font-size="40" font-weight="700" text-anchor="middle" letter-spacing="4">HUMMUS</text>
+<text x="800" y="157" fill="#e9b36d" font-family="Georgia,serif" font-size="20" text-anchor="middle" letter-spacing="7">CAFE</text>
+<rect x="805" y="270" width="168" height="14" fill="#69402a"/>
+<rect x="824" y="285" width="22" height="62" fill="#8b5736"/>
+<path d="M836 285Q786 236 796 218Q834 224 836 285M838 282Q862 216 897 224Q897 259 838 282M837 270Q822 197 846 181Q870 210 837 270" fill="#5c6945"/>
+<rect x="887" y="290" width="32" height="46" rx="3" fill="#a75e36"/>
+<rect x="891" y="281" width="24" height="12" fill="#4a2c21"/>
+<path d="M325 400Q330 340 420 340H650Q725 340 720 445V575H325Z" fill="#75402a" stroke="#4d2a20" stroke-width="12"/>
+<path d="M350 410H692V540H350Z" fill="#9a5630"/>
+<path d="M355 450Q365 382 440 365Q520 345 604 382Q675 410 685 540L700 630H320L330 525Z" fill="#292322" stroke="#171819" stroke-width="12"/>
+<path d="M420 450Q500 485 608 443" fill="none" stroke="#49403a" stroke-width="8"/>
+<path d="M457 400Q500 425 545 400L560 558H450Z" fill="#302b29"/>
+<path d="M476 442L499 468L522 442" fill="none" stroke="#b5a08a" stroke-width="6"/>
+<path d="M488 470V520M512 470V520" stroke="#8b7c6c" stroke-width="5"/>
+<g class="boy-head">
+<path d="M423 222Q428 145 516 143Q602 146 630 218L620 324Q610 378 550 395Q486 404 443 364Q412 331 423 222Z" fill="#c87947" stroke="#532d21" stroke-width="12"/>
+<path d="M417 251Q390 211 412 174L440 150L450 111L483 130L507 94L531 128L568 105L581 143L620 136L645 181L626 224L605 257L575 230L548 252L520 229L485 252L458 234L442 273Z" fill="#34221d" stroke="#211916" stroke-width="10"/>
+<path d="M437 190L462 164L480 184L501 149L523 179L548 153L575 182L611 174L626 211L603 235L580 218L553 239L526 215L497 239L470 218L448 237Z" fill="#493027"/>
+<path d="M452 284Q468 267 484 282M548 283Q565 267 581 280" fill="none" stroke="#3b221c" stroke-width="10" stroke-linecap="square"/>
+<path d="M465 312Q484 331 507 313M534 316Q553 334 577 314" fill="none" stroke="#56291f" stroke-width="9"/>
+<path d="M516 336Q544 360 571 337" fill="none" stroke="#6b2d25" stroke-width="9"/>
+<path d="M521 345Q547 351 561 342" stroke="#f2c58b" stroke-width="7" fill="none"/>
+<rect x="435" y="332" width="12" height="16" fill="#e8a36b"/><rect x="619" y="315" width="12" height="16" fill="#e8a36b"/>
+</g>
+<rect x="0" y="590" width="1000" height="110" fill="#75452b"/>
+<rect x="0" y="590" width="1000" height="18" fill="#bd7844"/>
+<path d="M0 650H1000M0 680H1000" stroke="#4c2b20" stroke-width="8" opacity=".45"/>
+<path d="M65 550Q170 520 275 550L255 625H90Z" fill="#b97b45" stroke="#603824" stroke-width="10"/>
+<path d="M75 552Q165 500 267 552" fill="none" stroke="#e0a566" stroke-width="12"/>
+<path d="M96 552Q164 500 230 548L215 570Q155 545 111 575Z" fill="#eac68d" stroke="#9f6135" stroke-width="6"/>
+<path d="M121 540Q178 498 237 544L222 565Q165 536 133 560Z" fill="#f1d9a6" stroke="#aa6a3c" stroke-width="6"/>
+<ellipse cx="512" cy="574" rx="126" ry="38" fill="#d0a16a" stroke="#4e2b21" stroke-width="10"/>
+<path d="M391 572Q410 662 510 664Q614 663 633 572Z" fill="#efe0c4" stroke="#5b3929" stroke-width="10"/>
+<ellipse cx="512" cy="567" rx="106" ry="27" fill="#c69b64"/>
+<ellipse cx="512" cy="560" rx="95" ry="24" fill="#e4c18b"/>
+<path d="M445 562Q470 534 494 555Q515 532 539 555Q564 532 587 559" fill="none" stroke="#f6e5bc" stroke-width="8"/>
+<circle cx="488" cy="554" r="7" fill="#a66b3c"/><circle cx="530" cy="555" r="7" fill="#a66b3c"/><circle cx="548" cy="567" r="5" fill="#a66b3c"/>
+<path d="M510 565L555 548" stroke="#a96b37" stroke-width="5"/>
+<ellipse class="hummus-ripple" cx="495" cy="555" rx="54" ry="13" fill="none" stroke="#fff0cc" stroke-width="5"/>
+<g class="boy-arm" transform="translate(420 390)">
+<path d="M-2 7Q30 15 58 48Q92 79 129 112" fill="none" stroke="#19191a" stroke-width="76" stroke-linecap="round"/>
+<path d="M0 0Q30 10 58 42Q91 75 127 109" fill="none" stroke="#302a27" stroke-width="57" stroke-linecap="round"/>
+<path d="M36 34L60 53L75 69" fill="none" stroke="#51413a" stroke-width="7"/>
+<path d="M124 105Q145 106 153 124Q150 144 132 146Q111 140 111 121Z" fill="#c87947" stroke="#663c2b" stroke-width="7"/>
+<g class="pita-bite">
+<path d="M121 95Q129 74 151 78Q169 84 170 106L157 120Q135 118 121 95Z" fill="#e9c987" stroke="#965d32" stroke-width="7"/>
+<path d="M132 92Q144 80 156 91" fill="none" stroke="#f9e7b7" stroke-width="7"/>
+<circle cx="142" cy="104" r="5" fill="#b36b36"/>
+<path class="crumb" d="M172 93l8-5m-5 17l9 2" stroke="#f0d79e" stroke-width="6" stroke-linecap="square"/>
+</g></g>
+<rect x="278" y="575" width="8" height="8" fill="#e9b777"/><rect x="746" y="525" width="8" height="8" fill="#e9b777"/>
+</svg>

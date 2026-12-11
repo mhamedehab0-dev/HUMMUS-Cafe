@@ -144,8 +144,21 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 .photo-cup .steam-two{animation-delay:1.15s}
 .photo-cup .steam-three{animation-delay:2.25s}
 @keyframes photoSteam{0%{opacity:0;transform:translate3d(0,10px,0) scale(.92)}22%{opacity:.68}68%{opacity:.34}100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.08)}}
-.product.product-matcha-scale>img{display:block;width:calc(100% - 28px)!important;height:218px!important;max-height:none!important;margin:14px auto 0;object-fit:cover;object-position:center 48%;border-radius:3px}
+
 .product img[src*="15023076"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
 @media(max-width:900px){.hero-cup.photo-cup{width:min(100%,430px)}.journey-cup.photo-cup{width:min(100%,410px)}}
-@media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.product.product-matcha-scale>img{width:calc(100% - 24px)!important;height:190px!important}.hero h1{letter-spacing:-.055em;line-height:.94}}
+@media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.hero h1{letter-spacing:-.055em;line-height:.94}}
 @media(prefers-reduced-motion:reduce){.photo-cup .steam-line{animation:none;opacity:.28;transform:none}}
+
+/* Keep the signature latte/matcha-style visual neatly inside its panel */
+#signature{overflow:hidden;min-width:0}
+#signature>img{display:block;width:min(100%,460px);max-width:460px;height:360px;max-height:360px;justify-self:center;align-self:center;margin:0 auto;padding:8px;object-fit:contain;object-position:center;background:#2a1a12;border:1px solid rgba(224,173,119,.28);border-radius:8px;box-shadow:0 24px 54px rgba(0,0,0,.24);filter:saturate(1.02) contrast(1.02)}
+#signature .featuretext{min-width:0}
+.product.product-pistachio>img{display:block;width:100%!important;height:250px!important;max-height:250px!important;margin:0;padding:0;object-fit:cover;object-position:center 48%;border:0;border-radius:0;background:transparent;filter:saturate(1.04) contrast(1.04)}
+.storyimage img.story-eating-art{display:block;width:100%;height:auto;max-height:none;aspect-ratio:10/7;object-fit:contain;mix-blend-mode:normal;filter:none}
+@media(max-width:900px){#signature>img{width:min(86%,410px);height:300px;max-height:300px}}
+@media(max-width:760px){
+ #signature>img{width:min(86vw,360px);height:250px;max-height:250px;margin:0 auto 8px;padding:7px}
+ .product.product-pistachio>img{width:86px!important;height:86px!important;max-height:86px!important;object-fit:cover;object-position:center 48%}
+ .storyimage img.story-eating-art{width:100%;height:auto;max-height:none;aspect-ratio:10/7;object-fit:contain}
+}
