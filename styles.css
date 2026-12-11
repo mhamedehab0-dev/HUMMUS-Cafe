@@ -136,23 +136,12 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.045em}
 body.rtl{font-family:"Cairo",sans-serif;letter-spacing:0}
 body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family:"Cairo",sans-serif;letter-spacing:0}
 
-.hero-cup
-.journey-cup
-
-
-
-
-
-
-
 .product img[src*="15023076"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
 @media(max-width:900px){.hero-cup.journey-cup}
 @media(max-width:760px){.hero-cup.journey-cup.hero h1{letter-spacing:-.055em;line-height:.94}}
-@media(prefers-reduced-motion:reduce){}
-
 /* Isolated realistic latte cup: no background photo, only the cup and moving steam. */
-.hero-cup{width:min(100%,460px);filter:drop-shadow(0 34px 30px rgba(0,0,0,.38))}
-.journey-cup{width:min(100%,420px);filter:drop-shadow(0 32px 30px rgba(0,0,0,.34))}
+.hero-cup{width:min(100%,380px);filter:drop-shadow(0 34px 30px rgba(0,0,0,.38))}
+.journey-cup{width:min(100%,340px);filter:drop-shadow(0 32px 30px rgba(0,0,0,.34))}
 .hero-cup svg,.journey-cup svg{display:block;width:100%;height:auto;overflow:visible}
 .hero-cup .steam-path,.journey-cup .steam-path{
  fill:none;stroke:rgba(255,244,225,.84);stroke-width:5;stroke-linecap:round;
@@ -161,8 +150,8 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 }
 .hero-cup .steam-two,.journey-cup .steam-two{animation-delay:1.2s!important}
 .hero-cup .steam-three,.journey-cup .steam-three{animation-delay:2.1s!important}
-@media(max-width:1000px){.hero-cup{width:min(100%,420px)}.journey-cup{width:min(100%,380px)}}
-@media(max-width:650px){.hero-cup{width:min(86vw,350px)}.journey-cup{width:min(82vw,310px)}}
+@media(max-width:1000px){.hero-cup{width:min(100%,350px)}.journey-cup{width:min(100%,320px)}}
+@media(max-width:650px){.hero-art{min-height:410px}.hero-cup{width:min(76vw,280px)}.journey-cup{width:min(76vw,250px)}.hero-note{right:0;bottom:2%;font-size:16px}}
 
 /* Keep the original pixel-art scene intact; animate only a transparent arm/food layer. */
 .storyimage{position:relative;height:380px;overflow:hidden}
