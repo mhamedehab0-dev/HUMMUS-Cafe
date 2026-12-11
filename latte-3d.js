@@ -155,36 +155,46 @@
       }
     }
 
-    // A soft heart-shaped tulip crown finishes the rosetta.
+    // A clear, hand-poured heart replaces the straight central stem.
+    const heartFill = ctx.createLinearGradient(390, 300, 650, 700);
+    heartFill.addColorStop(0, '#fffef6');
+    heartFill.addColorStop(0.55, '#fff2dd');
+    heartFill.addColorStop(1, '#e8c69e');
+
     ctx.globalAlpha = 1;
     ctx.beginPath();
-    ctx.moveTo(512, 286);
-    ctx.bezierCurveTo(432, 248, 416, 178, 462, 139);
-    ctx.bezierCurveTo(488, 117, 509, 139, 512, 166);
-    ctx.bezierCurveTo(515, 139, 536, 117, 562, 139);
-    ctx.bezierCurveTo(608, 178, 592, 248, 512, 286);
+    ctx.moveTo(512, 674);
+    ctx.bezierCurveTo(454, 625, 338, 542, 326, 430);
+    ctx.bezierCurveTo(314, 328, 431, 274, 512, 383);
+    ctx.bezierCurveTo(593, 274, 710, 328, 698, 430);
+    ctx.bezierCurveTo(686, 542, 570, 625, 512, 674);
     ctx.closePath();
-    ctx.fillStyle = milk;
+    ctx.fillStyle = heartFill;
+    ctx.shadowColor = 'rgba(255,245,224,0.24)';
+    ctx.shadowBlur = 16;
     ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(255,250,237,0.94)';
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(255,252,241,0.94)';
     ctx.stroke();
 
-    // Continuous stem and two lower flourishes tie the design together.
+    // Delicate inner pour lines give the heart a natural milk-art finish.
     ctx.beginPath();
-    ctx.moveTo(512, 856);
-    ctx.bezierCurveTo(488, 664, 535, 460, 512, 205);
-    ctx.lineWidth = 11;
-    ctx.strokeStyle = 'rgba(255,249,232,0.98)';
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(512, 803);
-    ctx.quadraticCurveTo(449, 777, 392, 725);
-    ctx.moveTo(512, 803);
-    ctx.quadraticCurveTo(575, 777, 632, 725);
+    ctx.moveTo(512, 625);
+    ctx.bezierCurveTo(465, 573, 397, 518, 390, 438);
+    ctx.bezierCurveTo(385, 385, 441, 365, 512, 444);
+    ctx.bezierCurveTo(583, 365, 639, 385, 634, 438);
+    ctx.bezierCurveTo(627, 518, 559, 573, 512, 625);
     ctx.lineWidth = 5;
-    ctx.strokeStyle = 'rgba(255,246,224,0.92)';
+    ctx.strokeStyle = 'rgba(255,255,247,0.7)';
+    ctx.stroke();
+
+    // A soft crema ripple anchors the heart without a long straight line.
+    ctx.beginPath();
+    ctx.moveTo(420, 714);
+    ctx.quadraticCurveTo(512, 754, 604, 714);
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(255,244,223,0.72)';
     ctx.stroke();
 
     // A few tiny foam highlights make the crema feel less vector-perfect.
@@ -361,32 +371,66 @@
   const steam = new THREE.Group();
   cup.add(steam);
 
-  function addSteam(x, height, phase) {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(x, 1.27, 0.05),
-      new THREE.Vector3(x - 0.12, 1.55, 0.06),
-      new THREE.Vector3(x + 0.11, 1.84, 0.04),
-      new THREE.Vector3(x - 0.06, 2.12, 0.02),
-      new THREE.Vector3(x + 0.05, height, 0)
-    ]);
+  function addSteam(x, height, phase, width = 1) {
+    const points = [
+      new THREE.Vector3(x, 1.28, 0.04),
+      new THREE.Vector3(x - 0.12 * width, 1.48, 0.05),
+      new THREE.Vector3(x + 0.15 * width, 1.72, 0.02),
+      new THREE.Vector3(x - 0.13 * width, 1.98, 0),
+      new THREE.Vector3(x + 0.12 * width, 2.22, -0.02),
+      new THREE.Vector3(x - 0.08 * width, height, -0.04)
+    ];
+    const curve = new THREE.CatmullRomCurve3(points);
     const material = new THREE.MeshBasicMaterial({
-      color: 0xf8ead8,
+      color: 0xfff0df,
       transparent: true,
-      opacity: 0.26,
-      depthWrite: false
+      opacity: 0.22,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
     });
     const mesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 42, 0.014, 7, false),
+      new THREE.TubeGeometry(curve, 64, 0.018 * width, 8, false),
       material
     );
     mesh.userData.phase = phase;
-    mesh.userData.baseY = 0;
+    mesh.userData.originX = x;
+    mesh.userData.width = width;
+    mesh.userData.height = height;
+    mesh.userData.baseOpacity = 0.2 + (width * 0.035);
     steam.add(mesh);
+
+    // A finer companion wisp creates a soft, layered vapor edge.
+    const fineCurve = new THREE.CatmullRomCurve3(points.map((point, index) =>
+      new THREE.Vector3(
+        point.x + (index % 2 ? 0.045 : -0.035) * width,
+        point.y,
+        point.z + 0.025
+      )
+    ));
+    const fineMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffe8d1,
+      transparent: true,
+      opacity: 0.1,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const fine = new THREE.Mesh(
+      new THREE.TubeGeometry(fineCurve, 64, 0.007 * width, 6, false),
+      fineMaterial
+    );
+    fine.userData.phase = phase + 0.65;
+    fine.userData.originX = x + 0.04;
+    fine.userData.width = width * 0.72;
+    fine.userData.height = height * 0.94;
+    fine.userData.baseOpacity = 0.1;
+    steam.add(fine);
   }
 
-  addSteam(-0.46, 2.56, 0.2);
-  addSteam(0.02, 2.72, 1.8);
-  addSteam(0.48, 2.54, 3.35);
+  addSteam(-0.55, 2.58, 0.15, 0.82);
+  addSteam(-0.28, 2.86, 1.15, 1.08);
+  addSteam(0.02, 2.7, 2.2, 0.9);
+  addSteam(0.32, 2.92, 3.1, 1.12);
+  addSteam(0.58, 2.62, 4.15, 0.78);
 
   function resize() {
     const rect = mount.getBoundingClientRect();
@@ -403,14 +447,23 @@
     if (!reducedMotion.matches) elapsed += delta;
 
     if (!reducedMotion.matches) {
-      cup.rotation.y = -0.22 + (elapsed / 34) * Math.PI * 2;
+      const scrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
+      const idleTurn = Math.sin(elapsed * 0.32) * 0.12;
+      cup.rotation.y = -0.22 + THREE.MathUtils.degToRad(scrollTurn) + idleTurn;
       cup.rotation.x = 0.035 + Math.sin(elapsed * 0.65) * 0.025;
       cup.position.y = Math.sin(elapsed * 0.88) * 0.065;
 
       steam.children.forEach((mesh) => {
         const phase = mesh.userData.phase;
-        mesh.position.y = Math.sin(elapsed * 1.35 + phase) * 0.065;
-        mesh.material.opacity = 0.12 + (0.5 + 0.5 * Math.sin(elapsed * 1.8 + phase)) * 0.2;
+        const width = mesh.userData.width || 1;
+        mesh.position.x = Math.sin(elapsed * 0.72 + phase) * 0.075 * width;
+        mesh.position.y = Math.sin(elapsed * 0.92 + phase) * 0.12;
+        mesh.rotation.z = Math.sin(elapsed * 0.58 + phase) * 0.075;
+        const pulse = 0.5 + 0.5 * Math.sin(elapsed * 1.35 + phase);
+        mesh.material.opacity = mesh.userData.baseOpacity * (0.42 + pulse * 0.72);
+        const fade = Math.max(0.18, 1 - elapsed % 5.5 / 6.8);
+        mesh.scale.y = 0.94 + pulse * 0.16;
+        mesh.material.opacity *= fade;
       });
     } else {
       cup.rotation.set(0.035, -0.22, 0);
