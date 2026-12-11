@@ -595,3 +595,13 @@ body.rtl .mobilemenu a{direction:rtl;text-align:right;font-size:14px;letter-spac
   .journey-visual{opacity:.34}
   .day-step::before{opacity:.72}
 }
+
+
+/* Keep the CSS fallback in sync with the WebGL scroll rotation. */
+.journey-cup-3d:not(.webgl-ready)>.latte-cup{
+  rotate:y var(--cup-scroll-turn,0deg);
+  will-change:transform,rotate;
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-cup-3d:not(.webgl-ready)>.latte-cup{rotate:none!important}
+}
