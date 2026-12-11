@@ -171,7 +171,7 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 .latte-art{position:absolute;inset:-8% 0 0;text-align:center;color:#fff0d8;font:38px Georgia,serif;text-shadow:0 1px 2px #794a2d;transform:rotate(-7deg)}
 .cup-handle{position:absolute;right:-2%;top:28%;width:31%;height:37%;border:clamp(13px,2vw,22px) solid #e9d9c6;border-left-color:#c5b19a;border-radius:0 48% 48% 0;box-shadow:inset -5px 0 8px #fff8,5px 4px 8px #0005;transform:translateZ(-12px);z-index:-1}
 .cup-foot{position:absolute;bottom:10%;width:59%;height:8%;border-radius:50%;background:linear-gradient(90deg,#9a856f,#fff5e8 30%,#c7b49d 70%,#786653);box-shadow:0 12px 20px #0005}
-.cup-brand{position:absolute;top:51%;left:0;width:100%;text-align:center;font:700 clamp(10px,1.1vw,14px) Arial,sans-serif;letter-spacing:.2em;color:#795b43;opacity:.78}
+
 .cup-glint{position:absolute;top:19%;left:15%;width:10%;height:54%;border-radius:50%;background:linear-gradient(90deg,#fff0, #fff9, #fff0);filter:blur(5px)}
 .latte-steam{position:absolute;top:1%;left:50%;width:48%;height:35%;transform:translateX(-50%);z-index:2;pointer-events:none}
 .latte-steam i{position:absolute;bottom:0;left:50%;width:22px;height:110px;border-left:3px solid #f7e7d2aa;border-radius:50%;filter:blur(2px);animation:latte-steam-rise 3.6s ease-in-out infinite}
@@ -368,8 +368,8 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 }
 .latte-artwork{
   display:block;
-  width:72%;
-  height:88%;
+  width:82%;
+  height:90%;
   overflow:visible;
   opacity:.98;
   transform:rotate(-4deg) translateZ(2px);
