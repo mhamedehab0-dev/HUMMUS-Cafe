@@ -175,7 +175,3 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 @media(max-width:900px){.storyimage{height:320px}}
 @media(max-width:650px){.storyimage{height:270px}}
 
-/* Pistachio Cloud uses the same image dimensions as every other drink card. */
-.product.product-matcha-scale>img{width:104px!important;height:104px!important;max-height:104px!important;margin:0;object-fit:cover;object-position:center 48%}
-@media(max-width:1000px){.product.product-matcha-scale>img{width:88px!important;height:88px!important;max-height:88px!important}}
-@media(max-width:650px){.product.product-matcha-scale>img{width:86px!important;height:86px!important;max-height:86px!important}}
