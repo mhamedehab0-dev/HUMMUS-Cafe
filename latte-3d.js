@@ -43,7 +43,7 @@
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
-  camera.position.set(0.08, 0.35, 8.35);
+  camera.position.set(0.08, 2.05, 8.35);
   camera.lookAt(0, 0.08, 0);
 
   const hemisphere = new THREE.HemisphereLight(0xffead4, 0x3c2418, 1.85);
@@ -73,114 +73,130 @@
     ctx.arc(512, 512, 506, 0, Math.PI * 2);
     ctx.clip();
 
-    const base = ctx.createRadialGradient(430, 335, 30, 512, 512, 600);
-    base.addColorStop(0, '#d49a65');
-    base.addColorStop(0.36, '#a96237');
-    base.addColorStop(0.76, '#6b351f');
-    base.addColorStop(1, '#3a1c12');
+    // A layered espresso base with a warm crema highlight.
+    const base = ctx.createRadialGradient(390, 330, 24, 512, 512, 620);
+    base.addColorStop(0, '#dba575');
+    base.addColorStop(0.32, '#b87345');
+    base.addColorStop(0.72, '#743c24');
+    base.addColorStop(1, '#3d1d12');
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    const crema = ctx.createRadialGradient(512, 512, 370, 512, 512, 505);
-    crema.addColorStop(0, 'rgba(255,224,184,0)');
-    crema.addColorStop(0.82, 'rgba(238,185,128,0.08)');
-    crema.addColorStop(0.94, 'rgba(246,207,158,0.36)');
+    const crema = ctx.createRadialGradient(512, 512, 356, 512, 512, 506);
+    crema.addColorStop(0, 'rgba(255,226,190,0)');
+    crema.addColorStop(0.73, 'rgba(255,218,174,0.025)');
+    crema.addColorStop(0.9, 'rgba(239,184,125,0.22)');
+    crema.addColorStop(0.97, 'rgba(248,211,163,0.5)');
     crema.addColorStop(1, 'rgba(67,31,17,0.38)');
     ctx.fillStyle = crema;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = 'rgba(247,211,169,0.22)';
-    ctx.beginPath();
-    ctx.arc(512, 512, 476, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Subtle crema flecks and tiny microfoam bubbles.
-    for (let i = 0; i < 150; i += 1) {
+    // Fine crema freckles stay close to the edge, leaving the art clean.
+    for (let i = 0; i < 176; i += 1) {
       const angle = i * 2.3999632297;
-      const radius = 280 + ((i * 47) % 190);
+      const radius = 342 + ((i * 37) % 132);
       const x = 512 + Math.cos(angle) * radius;
       const y = 512 + Math.sin(angle) * radius;
-      const size = 1.4 + ((i * 13) % 9) * 0.34;
+      const size = 1.1 + ((i * 11) % 8) * 0.32;
       ctx.beginPath();
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(255,235,204,0.22)' : 'rgba(55,25,14,0.13)';
+      ctx.fillStyle = i % 3 === 0
+        ? 'rgba(255,238,211,0.28)'
+        : 'rgba(61,27,15,0.16)';
       ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // A layered milk rosetta: broad lower leaves taper into a fine tulip crown.
-    const milk = ctx.createLinearGradient(330, 240, 700, 820);
-    milk.addColorStop(0, '#fff9e9');
-    milk.addColorStop(0.48, '#f5e2c5');
-    milk.addColorStop(1, '#d9b98f');
+    const milk = ctx.createLinearGradient(340, 150, 690, 870);
+    milk.addColorStop(0, '#fffdf3');
+    milk.addColorStop(0.42, '#fff2dc');
+    milk.addColorStop(0.78, '#ecd1aa');
+    milk.addColorStop(1, '#d4ad80');
 
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
-    for (let i = 0; i < 7; i += 1) {
-      const y = 770 - i * 78;
-      const width = 142 - i * 13;
-      const rise = 43 + i * 1.5;
+
+    // Nine paired, tapered leaves build a balanced, feathered rosetta.
+    for (let i = 0; i < 9; i += 1) {
+      const y = 830 - i * 70;
+      const spread = 154 - i * 11;
+      const tipY = y - 50;
       for (const side of [-1, 1]) {
         ctx.beginPath();
-        ctx.moveTo(512, y + 27);
+        ctx.moveTo(512, y + 30);
         ctx.bezierCurveTo(
-          512 + side * width * 0.18, y + 12,
-          512 + side * width * 0.72, y + 10,
-          512 + side * width, y - rise
+          512 + side * spread * 0.22, y - 4,
+          512 + side * spread * 0.68, y - 10,
+          512 + side * spread, tipY
         );
         ctx.bezierCurveTo(
-          512 + side * width * 0.78, y + 22,
-          512 + side * width * 0.34, y + 37,
-          512, y + 27
+          512 + side * spread * 0.82, y + 13,
+          512 + side * spread * 0.34, y + 36,
+          512, y + 30
         );
         ctx.closePath();
         ctx.fillStyle = milk;
-        ctx.globalAlpha = 0.94;
+        ctx.globalAlpha = 0.96;
         ctx.fill();
-        ctx.globalAlpha = 0.82;
+        ctx.globalAlpha = 0.78;
         ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(255,250,235,0.88)';
+        ctx.strokeStyle = 'rgba(255,250,237,0.9)';
         ctx.stroke();
 
+        // A fine vein gives each leaf a wet-milk highlight.
         ctx.beginPath();
-        ctx.moveTo(512 + side * 5, y + 19);
+        ctx.moveTo(512 + side * 7, y + 22);
         ctx.quadraticCurveTo(
-          512 + side * width * 0.5, y + 2,
-          512 + side * width * 0.88, y - rise + 12
+          512 + side * spread * 0.54, y + 2,
+          512 + side * spread * 0.9, tipY + 11
         );
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(255,252,240,0.74)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(255,255,247,0.72)';
         ctx.stroke();
       }
     }
 
-    // Tulip crown and the continuous central stem.
+    // A soft heart-shaped tulip crown finishes the rosetta.
     ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.moveTo(512, 286);
-    ctx.bezierCurveTo(425, 248, 425, 167, 512, 135);
-    ctx.bezierCurveTo(599, 167, 599, 248, 512, 286);
+    ctx.bezierCurveTo(432, 248, 416, 178, 462, 139);
+    ctx.bezierCurveTo(488, 117, 509, 139, 512, 166);
+    ctx.bezierCurveTo(515, 139, 536, 117, 562, 139);
+    ctx.bezierCurveTo(608, 178, 592, 248, 512, 286);
+    ctx.closePath();
     ctx.fillStyle = milk;
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(255,250,237,0.92)';
+    ctx.strokeStyle = 'rgba(255,250,237,0.94)';
+    ctx.stroke();
+
+    // Continuous stem and two lower flourishes tie the design together.
+    ctx.beginPath();
+    ctx.moveTo(512, 856);
+    ctx.bezierCurveTo(488, 664, 535, 460, 512, 205);
+    ctx.lineWidth = 11;
+    ctx.strokeStyle = 'rgba(255,249,232,0.98)';
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(512, 830);
-    ctx.bezierCurveTo(485, 650, 535, 468, 512, 205);
-    ctx.lineWidth = 10;
-    ctx.strokeStyle = 'rgba(255,248,229,0.98)';
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(512, 794);
-    ctx.quadraticCurveTo(450, 770, 399, 730);
-    ctx.moveTo(512, 794);
-    ctx.quadraticCurveTo(574, 770, 625, 730);
+    ctx.moveTo(512, 803);
+    ctx.quadraticCurveTo(449, 777, 392, 725);
+    ctx.moveTo(512, 803);
+    ctx.quadraticCurveTo(575, 777, 632, 725);
     ctx.lineWidth = 5;
-    ctx.strokeStyle = 'rgba(255,246,224,0.9)';
+    ctx.strokeStyle = 'rgba(255,246,224,0.92)';
     ctx.stroke();
+
+    // A few tiny foam highlights make the crema feel less vector-perfect.
+    for (let i = 0; i < 48; i += 1) {
+      const x = 430 + ((i * 67) % 165);
+      const y = 310 + ((i * 43) % 420);
+      const size = 0.8 + (i % 3) * 0.45;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,246,0.28)';
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     ctx.globalAlpha = 1;
     ctx.restore();
@@ -191,7 +207,6 @@
     texture.needsUpdate = true;
     return texture;
   }
-
   function makeGroundShadow() {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -409,10 +424,17 @@
   }
 
   function start() {
-    if (isVisible && document.visibilityState !== 'hidden') {
-      lastTime = 0;
-      renderer.setAnimationLoop(render);
+    if (!isVisible || document.visibilityState === 'hidden') return;
+    if (reducedMotion.matches) {
+      stop();
+      cup.rotation.set(0.035, -0.22, 0);
+      cup.position.y = 0;
+      steam.children.forEach((mesh) => { mesh.material.opacity = 0.16; });
+      renderer.render(scene, camera);
+      return;
     }
+    lastTime = 0;
+    renderer.setAnimationLoop(render);
   }
 
   function stop() {
@@ -449,6 +471,7 @@
 
   reducedMotion.addEventListener?.('change', () => {
     if (reducedMotion.matches) {
+      stop();
       cup.rotation.set(0.035, -0.22, 0);
       cup.position.y = 0;
       steam.children.forEach((mesh) => { mesh.material.opacity = 0.16; });
@@ -458,10 +481,16 @@
     }
   });
 
-  renderer.domElement.addEventListener('webglcontextlost', () => {
+  renderer.domElement.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
     mount.classList.remove('webgl-ready');
     stop();
-  }, { once: true });
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    resize();
+    mount.classList.add('webgl-ready');
+    start();
+  });
   };
 
   if ('IntersectionObserver' in window) {
