@@ -149,3 +149,12 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 @media(max-width:900px){.hero-cup.photo-cup{width:min(100%,430px)}.journey-cup.photo-cup{width:min(100%,410px)}}
 @media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.product.product-matcha-scale>img{width:calc(100% - 24px)!important;height:190px!important}.hero h1{letter-spacing:-.055em;line-height:.94}}
 @media(prefers-reduced-motion:reduce){.photo-cup .steam-line{animation:none;opacity:.28;transform:none}}
+
+
+/* Keep the signature image comfortably inside its frame */
+#signature{overflow:hidden}
+#signature>img{width:90%;height:420px;justify-self:center}
+#signature:hover>img{transform:none}
+@media(max-width:700px){
+  #signature>img{width:88%;height:265px;max-height:265px;margin:0 auto;border:1px solid #805b3d;border-radius:8px}
+}
