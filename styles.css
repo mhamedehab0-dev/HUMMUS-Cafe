@@ -912,7 +912,7 @@ body.rtl .navlinks, body.rtl .navright { direction: rtl; }
 body.rtl .hero, body.rtl .sectionhead, body.rtl .featuretext, body.rtl .storygrid, body.rtl .footergrid { text-align: right; }
 body.rtl .hero-actions, body.rtl .filters { direction: rtl; }
 body.rtl .producttop { direction: rtl; }
-body.rtl .drawer { inset-inline: 0 auto; transform: translateX(-105%); }
+body.rtl .drawer { inset-inline-start: auto; inset-inline-end: auto; left: 0; right: auto; transform: translateX(-105%); }
 body.rtl .drawer.open { transform: translateX(0); }
 body.rtl .day-step.active { transform: translateX(-7px); }
 body.rtl .day-step::before {
@@ -932,7 +932,7 @@ body.rtl .storynote { direction: rtl; }
   .hero { min-height: 700px; }
   .hero-art { min-height: 440px; }
   .journey-steps { width: min(82%, 760px); }
-  .grid { gap-inline: 22px; }
+  .grid { column-gap: 22px; }
   .product { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
   .product > img { width: 96px; height: 96px; }
 }
