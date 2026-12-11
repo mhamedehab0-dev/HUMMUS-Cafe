@@ -478,3 +478,26 @@ body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family
 @media(max-width:700px){
   .journey-visual{opacity:.92}
 }
+
+
+/* Scroll-led 3D cup presentation: keep copy readable above the moving cup. */
+.journey-visual{
+  opacity:.86;
+}
+.journey-cup-3d{
+  will-change:transform;
+  transition:filter .5s ease;
+}
+.journey-cup-3d>.latte-webgl-canvas{
+  filter:drop-shadow(0 26px 28px rgba(0,0,0,.24));
+}
+.day-step{
+  position:relative;
+  z-index:2;
+}
+@media(max-width:700px){
+  .journey-visual{opacity:.76}
+  .journey-cup-3d>.latte-webgl-canvas{
+    filter:drop-shadow(0 18px 20px rgba(0,0,0,.2));
+  }
+}
