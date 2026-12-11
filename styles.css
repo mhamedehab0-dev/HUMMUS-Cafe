@@ -135,17 +135,47 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.045em}
 .hero .eyebrow,.sectionhead .eyebrow,.section-index{font-family:"DM Sans",sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em}
 body.rtl{font-family:"Cairo",sans-serif;letter-spacing:0}
 body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4,body.rtl .product h3{font-family:"Cairo",sans-serif;letter-spacing:0}
-.photo-cup{position:relative}
-.hero-cup.photo-cup{width:min(100%,520px);max-width:520px;filter:none;isolation:isolate}
-.journey-cup.photo-cup{width:min(100%,470px);max-width:470px;filter:none;isolation:isolate}
-.photo-cup>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid rgba(238,210,178,.16);box-shadow:0 32px 72px rgba(0,0,0,.42);filter:saturate(.94) contrast(1.04)}
-.photo-cup .steam-overlay{position:absolute;z-index:2;top:16%;left:50%;width:52%;height:auto;overflow:visible;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 5px rgba(255,237,214,.18))}
-.photo-cup .steam-line{fill:none;stroke:rgba(255,244,225,.82);stroke-width:3.2;stroke-linecap:round;opacity:0;animation:photoSteam 3.5s ease-in-out infinite}
-.photo-cup .steam-two{animation-delay:1.15s}
-.photo-cup .steam-three{animation-delay:2.25s}
-@keyframes photoSteam{0%{opacity:0;transform:translate3d(0,10px,0) scale(.92)}22%{opacity:.68}68%{opacity:.34}100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.08)}}
-.product.product-matcha-scale>img{display:block;width:calc(100% - 28px)!important;height:218px!important;max-height:none!important;margin:14px auto 0;object-fit:cover;object-position:center 48%;border-radius:3px}
+
+.hero-cup
+.journey-cup
+
+
+
+
+
+
+
 .product img[src*="15023076"]{object-position:center 54%;filter:saturate(.96) contrast(1.02)}
-@media(max-width:900px){.hero-cup.photo-cup{width:min(100%,430px)}.journey-cup.photo-cup{width:min(100%,410px)}}
-@media(max-width:760px){.hero-cup.photo-cup{width:min(88vw,360px)}.journey-cup.photo-cup{width:min(82vw,330px)}.photo-cup>img{border-radius:14px}.photo-cup .steam-overlay{top:16%;width:53%}.product.product-matcha-scale>img{width:calc(100% - 24px)!important;height:190px!important}.hero h1{letter-spacing:-.055em;line-height:.94}}
-@media(prefers-reduced-motion:reduce){.photo-cup .steam-line{animation:none;opacity:.28;transform:none}}
+@media(max-width:900px){.hero-cup.journey-cup}
+@media(max-width:760px){.hero-cup.journey-cup.hero h1{letter-spacing:-.055em;line-height:.94}}
+@media(prefers-reduced-motion:reduce){}
+
+/* Isolated realistic latte cup: no background photo, only the cup and moving steam. */
+.hero-cup{width:min(100%,460px);filter:drop-shadow(0 34px 30px rgba(0,0,0,.38))}
+.journey-cup{width:min(100%,420px);filter:drop-shadow(0 32px 30px rgba(0,0,0,.34))}
+.hero-cup svg,.journey-cup svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-cup .steam-path,.journey-cup .steam-path{
+ fill:none;stroke:rgba(255,244,225,.84);stroke-width:5;stroke-linecap:round;
+ filter:drop-shadow(0 1px 4px rgba(255,240,220,.36));
+ animation:steam 3.7s ease-in-out infinite;transform-origin:center;opacity:0
+}
+.hero-cup .steam-two,.journey-cup .steam-two{animation-delay:1.2s!important}
+.hero-cup .steam-three,.journey-cup .steam-three{animation-delay:2.1s!important}
+@media(max-width:1000px){.hero-cup{width:min(100%,420px)}.journey-cup{width:min(100%,380px)}}
+@media(max-width:650px){.hero-cup{width:min(86vw,350px)}.journey-cup{width:min(82vw,310px)}}
+
+/* Keep the original pixel-art scene intact; animate only a transparent arm/food layer. */
+.storyimage{position:relative;height:380px;overflow:hidden}
+.storyimage img.boy-original,.storyimage img.boy-motion-layer{
+ position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;
+ object-fit:contain
+}
+.storyimage img.boy-original{mix-blend-mode:multiply;filter:none}
+.storyimage img.boy-motion-layer{z-index:1;mix-blend-mode:normal;filter:none;pointer-events:none}
+@media(max-width:900px){.storyimage{height:320px}}
+@media(max-width:650px){.storyimage{height:270px}}
+
+/* Pistachio Cloud uses the same image dimensions as every other drink card. */
+.product.product-matcha-scale>img{width:104px!important;height:104px!important;max-height:104px!important;margin:0;object-fit:cover;object-position:center 48%}
+@media(max-width:1000px){.product.product-matcha-scale>img{width:88px!important;height:88px!important;max-height:88px!important}}
+@media(max-width:650px){.product.product-matcha-scale>img{width:86px!important;height:86px!important;max-height:86px!important}}

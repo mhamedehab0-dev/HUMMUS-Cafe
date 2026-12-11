@@ -39,7 +39,12 @@ async function copyOrderSummary(){
 }
 document.querySelector('#checkout').addEventListener('click',copyOrderSummary);
 
-const toggle=document.querySelector('#menuToggle'),mob=document.querySelector('#mobilemenu');toggle.onclick=()=>{let open=mob.classList.toggle('open');toggle.setAttribute('aria-expanded',open);toggle.setAttribute('aria-label',siteLang==='ar'?(open?'إغلاق القائمة':'فتح القائمة'):(open?'Close navigation':'Open navigation'));toggle.textContent=open?'×':'☰'};mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',siteLang==='ar'?'فتح القائمة':'Open navigation');toggle.textContent='☰'});
+const toggle=document.querySelector('#menuToggle'),mob=document.querySelector('#mobilemenu');
+function closeMobileMenu(){mob.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',siteLang==='ar'?'فتح القائمة':'Open navigation');toggle.textContent='☰'}
+toggle.onclick=()=>{const open=mob.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',siteLang==='ar'?(open?'إغلاق القائمة':'فتح القائمة'):(open?'Close navigation':'Open navigation'));toggle.textContent=open?'×':'☰'};
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobileMenu));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mob.classList.contains('open')){closeMobileMenu();toggle.focus()}});
+document.addEventListener('click',event=>{if(!mob.classList.contains('open'))return;if(!mob.contains(event.target)&&!toggle.contains(event.target))closeMobileMenu()});
 let revealObserver;
 function observeReveals(){const targets=document.querySelectorAll('.reveal:not(.visible)');if(!('IntersectionObserver'in window)){targets.forEach(el=>el.classList.add('visible'));return}if(revealObserver)revealObserver.disconnect();revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});targets.forEach(el=>revealObserver.observe(el))}
 renderDrinks();renderBakery();observeReveals();
