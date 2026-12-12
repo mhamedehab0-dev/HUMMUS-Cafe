@@ -12,6 +12,7 @@
     }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
   let renderer;
   let resizeObserver;
   let visibilityObserver;

@@ -995,19 +995,25 @@ body.rtl .storynote { direction: rtl; }
   .journey-visual {
     position: sticky;
     z-index: 1;
-    top: 12vh;
-    height: 35vh;
-    min-height: 260px;
-    margin: 0 0 -35vh;
+    top: 11vh;
+    height: 34vh;
+    min-height: 250px;
+    margin: 0 0 -34vh;
     justify-content: center;
-    opacity: .38;
+    opacity: .58;
     pointer-events: none;
   }
-  .journey-cup-3d { width: min(88vw, 420px); height: 35vh; min-height: 260px; }
+  .journey-cup-3d {
+    width: min(88vw, 380px);
+    height: 34vh;
+    min-height: 250px;
+    transform: none;
+    will-change: auto;
+  }
   .journey-cup-3d > .latte-webgl-canvas { max-width: 100%; filter: drop-shadow(0 18px 20px #0004); }
   .latte-cup { width: clamp(220px, 68vw, 285px); height: clamp(240px, 73vw, 305px); }
   .journey-steps { width: 100%; }
-  .day-step { min-height: 34vh; padding: 30px 10px; opacity: .78; }
+  .day-step { min-height: 54vh; padding: 30px 10px; opacity: .78; }
   .day-step::before { inset: 8px -8px; width: auto; background: linear-gradient(90deg, #160c07e8, #160c0799 78%, #160c0733); opacity: .65; }
   body.rtl .day-step::before { background: linear-gradient(270deg, #160c07e8, #160c0799 78%, #160c0733); }
   .day-step h3 { font-size: clamp(37px, 10vw, 48px); }
