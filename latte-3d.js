@@ -36,7 +36,7 @@
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.1 : 1.6));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.6));
   renderer.domElement.className = 'latte-webgl-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
   renderer.domElement.setAttribute('role', 'presentation');
@@ -54,13 +54,15 @@
   keyLight.position.set(-3.8, 5.2, 4.6);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xf1c89d, 1.25);
-  fillLight.position.set(4.2, 1.5, 2.8);
-  scene.add(fillLight);
+  if (!isMobile) {
+    const fillLight = new THREE.DirectionalLight(0xf1c89d, 1.25);
+    fillLight.position.set(4.2, 1.5, 2.8);
+    scene.add(fillLight);
 
-  const rimLight = new THREE.PointLight(0xfff1df, 28, 12, 2);
-  rimLight.position.set(-2.7, 2.6, -2.5);
-  scene.add(rimLight);
+    const rimLight = new THREE.PointLight(0xfff1df, 28, 12, 2);
+    rimLight.position.set(-2.7, 2.6, -2.5);
+    scene.add(rimLight);
+  }
 
   function makeLatteTexture() {
     const canvas = document.createElement('canvas');
@@ -259,14 +261,21 @@
   cup.rotation.y = -0.22;
   scene.add(cup);
 
-  const ceramic = new THREE.MeshPhysicalMaterial({
-    color: 0xf1e3d0,
-    roughness: 0.23,
-    metalness: 0.025,
-    clearcoat: 0.82,
-    clearcoatRoughness: 0.17,
-    side: THREE.DoubleSide
-  });
+  const ceramic = isMobile
+    ? new THREE.MeshStandardMaterial({
+        color: 0xf1e3d0,
+        roughness: 0.3,
+        metalness: 0.015,
+        side: THREE.DoubleSide
+      })
+    : new THREE.MeshPhysicalMaterial({
+        color: 0xf1e3d0,
+        roughness: 0.23,
+        metalness: 0.025,
+        clearcoat: 0.82,
+        clearcoatRoughness: 0.17,
+        side: THREE.DoubleSide
+      });
 
   const handleCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0.99, 0.56, -0.08),
@@ -313,13 +322,15 @@
   body.receiveShadow = true;
   cup.add(body);
 
-  const rimMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xf4e8d8,
-    roughness: 0.2,
-    metalness: 0.02,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.12
-  });
+  const rimMaterial = isMobile
+    ? new THREE.MeshStandardMaterial({ color: 0xf4e8d8, roughness: 0.28, metalness: 0.01 })
+    : new THREE.MeshPhysicalMaterial({
+        color: 0xf4e8d8,
+        roughness: 0.2,
+        metalness: 0.02,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.12
+      });
   const rim = new THREE.Mesh(
     new THREE.TorusGeometry(1.145, 0.052, isMobile ? 12 : 18, isMobile ? 88 : 144),
     rimMaterial
@@ -331,12 +342,14 @@
 
   const innerCoffee = new THREE.Mesh(
     new THREE.CircleGeometry(1.055, isMobile ? 88 : 144),
-    new THREE.MeshPhysicalMaterial({
-      color: 0x472316,
-      roughness: 0.34,
-      clearcoat: 0.18,
-      side: THREE.DoubleSide
-    })
+    isMobile
+      ? new THREE.MeshStandardMaterial({ color: 0x472316, roughness: 0.38, side: THREE.DoubleSide })
+      : new THREE.MeshPhysicalMaterial({
+          color: 0x472316,
+          roughness: 0.34,
+          clearcoat: 0.18,
+          side: THREE.DoubleSide
+        })
   );
   innerCoffee.rotation.x = -Math.PI / 2;
   innerCoffee.position.y = 1.105;
@@ -344,13 +357,15 @@
 
   const latte = new THREE.Mesh(
     new THREE.CircleGeometry(1.025, isMobile ? 88 : 144),
-    new THREE.MeshPhysicalMaterial({
-      map: makeLatteTexture(),
-      roughness: 0.36,
-      metalness: 0,
-      clearcoat: 0.12,
-      side: THREE.DoubleSide
-    })
+    isMobile
+      ? new THREE.MeshStandardMaterial({ map: makeLatteTexture(), roughness: 0.4, side: THREE.DoubleSide })
+      : new THREE.MeshPhysicalMaterial({
+          map: makeLatteTexture(),
+          roughness: 0.36,
+          metalness: 0,
+          clearcoat: 0.12,
+          side: THREE.DoubleSide
+        })
   );
   latte.rotation.x = -Math.PI / 2;
   latte.position.y = 1.112;
@@ -401,6 +416,7 @@
     mesh.userData.height = height;
     mesh.userData.baseOpacity = 0.2 + (width * 0.035);
     steam.add(mesh);
+    if (isMobile) return;
 
     // A finer companion wisp creates a soft, layered vapor edge.
     const fineCurve = new THREE.CatmullRomCurve3(points.map((point, index) =>
@@ -429,11 +445,17 @@
     steam.add(fine);
   }
 
-  addSteam(-0.55, 2.58, 0.15, 0.82);
-  addSteam(-0.28, 2.86, 1.15, 1.08);
-  addSteam(0.02, 2.7, 2.2, 0.9);
-  addSteam(0.32, 2.92, 3.1, 1.12);
-  addSteam(0.58, 2.62, 4.15, 0.78);
+  if (isMobile) {
+    addSteam(-0.42, 2.65, 0.25, 0.9);
+    addSteam(0, 2.9, 1.7, 1);
+    addSteam(0.42, 2.65, 3.1, 0.9);
+  } else {
+    addSteam(-0.55, 2.58, 0.15, 0.82);
+    addSteam(-0.28, 2.86, 1.15, 1.08);
+    addSteam(0.02, 2.7, 2.2, 0.9);
+    addSteam(0.32, 2.92, 3.1, 1.12);
+    addSteam(0.58, 2.62, 4.15, 0.78);
+  }
 
   function resize() {
     const rect = mount.getBoundingClientRect();
@@ -444,19 +466,15 @@
     camera.updateProjectionMatrix();
   }
 
-  let currentScrollTurn = 0;
-
   function render(time) {
     const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
     lastTime = time;
     if (!reducedMotion.matches) elapsed += delta;
 
     if (!reducedMotion.matches) {
-      const targetScrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
-      const easing = isMobile ? 1 - Math.exp(-9 * delta) : 1;
-      currentScrollTurn += (targetScrollTurn - currentScrollTurn) * easing;
-      const scrollRotation = THREE.MathUtils.degToRad(currentScrollTurn);
-      const idleRotation = isMobile ? elapsed * 0.12 : elapsed * (Math.PI * 2 / 22);
+      const scrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
+      const scrollRotation = THREE.MathUtils.degToRad(scrollTurn);
+      const idleRotation = elapsed * (Math.PI * 2 / 22);
       cup.rotation.y = -0.22 + scrollRotation + idleRotation;
       cup.rotation.x = 0.035 + Math.sin(elapsed * 0.65) * 0.025;
       cup.position.y = Math.sin(elapsed * 0.88) * 0.065;
