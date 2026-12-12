@@ -23,7 +23,7 @@
   try {
     renderer = new THREE.WebGLRenderer({
       alpha: true,
-      antialias: true,
+      antialias: !isMobile,
       powerPreference: 'low-power',
       premultipliedAlpha: false
     });
@@ -36,7 +36,7 @@
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.1 : 1.6));
   renderer.domElement.className = 'latte-webgl-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
   renderer.domElement.setAttribute('role', 'presentation');
@@ -64,10 +64,12 @@
 
   function makeLatteTexture() {
     const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 1024;
+    const textureSize = isMobile ? 512 : 1024;
+    canvas.width = textureSize;
+    canvas.height = textureSize;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas texture is unavailable.');
+    ctx.scale(textureSize / 1024, textureSize / 1024);
 
     ctx.save();
     ctx.beginPath();
@@ -276,7 +278,7 @@
     new THREE.Vector3(1.02, -0.78, -0.06)
   ]);
   const handle = new THREE.Mesh(
-    new THREE.TubeGeometry(handleCurve, 88, 0.155, 18, false),
+    new THREE.TubeGeometry(handleCurve, isMobile ? 56 : 88, 0.155, isMobile ? 10 : 18, false),
     ceramic
   );
   handle.position.z = -0.12;
@@ -304,7 +306,7 @@
     new THREE.Vector2(0.025, -1.32)
   ];
 
-  const bodyGeometry = new THREE.LatheGeometry(profile, 144);
+  const bodyGeometry = new THREE.LatheGeometry(profile, isMobile ? 88 : 144);
   bodyGeometry.computeVertexNormals();
   const body = new THREE.Mesh(bodyGeometry, ceramic);
   body.castShadow = true;
@@ -319,7 +321,7 @@
     clearcoatRoughness: 0.12
   });
   const rim = new THREE.Mesh(
-    new THREE.TorusGeometry(1.145, 0.052, 18, 144),
+    new THREE.TorusGeometry(1.145, 0.052, isMobile ? 12 : 18, isMobile ? 88 : 144),
     rimMaterial
   );
   rim.rotation.x = Math.PI / 2;
@@ -328,7 +330,7 @@
   cup.add(rim);
 
   const innerCoffee = new THREE.Mesh(
-    new THREE.CircleGeometry(1.055, 144),
+    new THREE.CircleGeometry(1.055, isMobile ? 88 : 144),
     new THREE.MeshPhysicalMaterial({
       color: 0x472316,
       roughness: 0.34,
@@ -341,7 +343,7 @@
   cup.add(innerCoffee);
 
   const latte = new THREE.Mesh(
-    new THREE.CircleGeometry(1.025, 144),
+    new THREE.CircleGeometry(1.025, isMobile ? 88 : 144),
     new THREE.MeshPhysicalMaterial({
       map: makeLatteTexture(),
       roughness: 0.36,
@@ -390,7 +392,7 @@
       blending: THREE.AdditiveBlending
     });
     const mesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 64, 0.018 * width, 8, false),
+      new THREE.TubeGeometry(curve, isMobile ? 32 : 64, 0.018 * width, isMobile ? 5 : 8, false),
       material
     );
     mesh.userData.phase = phase;
@@ -416,7 +418,7 @@
       blending: THREE.AdditiveBlending
     });
     const fine = new THREE.Mesh(
-      new THREE.TubeGeometry(fineCurve, 64, 0.007 * width, 6, false),
+      new THREE.TubeGeometry(fineCurve, isMobile ? 24 : 64, 0.007 * width, isMobile ? 4 : 6, false),
       fineMaterial
     );
     fine.userData.phase = phase + 0.65;
@@ -442,15 +444,19 @@
     camera.updateProjectionMatrix();
   }
 
+  let currentScrollTurn = 0;
+
   function render(time) {
     const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
     lastTime = time;
     if (!reducedMotion.matches) elapsed += delta;
 
     if (!reducedMotion.matches) {
-      const scrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
-      const scrollRotation = THREE.MathUtils.degToRad(scrollTurn);
-      const idleRotation = elapsed * (Math.PI * 2 / 22);
+      const targetScrollTurn = Number.parseFloat(mount.style.getPropertyValue('--cup-scroll-turn')) || 0;
+      const easing = isMobile ? 1 - Math.exp(-9 * delta) : 1;
+      currentScrollTurn += (targetScrollTurn - currentScrollTurn) * easing;
+      const scrollRotation = THREE.MathUtils.degToRad(currentScrollTurn);
+      const idleRotation = isMobile ? elapsed * 0.12 : elapsed * (Math.PI * 2 / 22);
       cup.rotation.y = -0.22 + scrollRotation + idleRotation;
       cup.rotation.x = 0.035 + Math.sin(elapsed * 0.65) * 0.025;
       cup.position.y = Math.sin(elapsed * 0.88) * 0.065;
