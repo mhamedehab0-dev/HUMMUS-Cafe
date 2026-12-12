@@ -728,6 +728,7 @@ section { padding: clamp(78px, 8vw, 112px) 0; }
   width: 116px;
   height: 116px;
   border: 1px solid #785638;
+  border-radius: 50%;
   object-fit: cover;
   filter: saturate(.88);
   transition: transform .45s ease, filter .35s ease;
@@ -774,11 +775,13 @@ section { padding: clamp(78px, 8vw, 112px) 0; }
   color: #f4e1c9;
 }
 .feature > img {
-  width: 100%;
+  justify-self: center;
+  width: min(100%, 440px);
   height: auto;
-  max-height: 470px;
-  aspect-ratio: 10 / 9;
+  max-height: none;
+  aspect-ratio: 1 / 1;
   border: 1px solid #805b3d;
+  border-radius: 50%;
   object-fit: cover;
   object-position: center;
   filter: saturate(.88);
@@ -1031,7 +1034,7 @@ body.rtl .storynote { direction: rtl; }
   .price { font-size: 11px; }
   .add { min-height: 30px; font-size: 9px; }
   .feature { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 58px; }
-  .feature > img { width: 100%; height: auto; max-height: none; aspect-ratio: 10 / 9; border: 0; object-fit: cover; object-position: center; }
+  .feature > img { width: min(100%, 360px); height: auto; max-height: none; aspect-ratio: 1 / 1; margin-inline: auto; border: 1px solid #805b3d; border-radius: 50%; object-fit: cover; object-position: center; }
   .featuretext.wrap { width: calc(100% - 36px); margin-inline: auto; padding-top: 28px; }
   .feature h2 { font-size: clamp(53px, 14vw, 68px); }
   .storygrid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -1059,7 +1062,7 @@ body.rtl .storynote { direction: rtl; }
   .product > img { width: 82px; height: 82px; }
   .producttop { flex-wrap: wrap; gap: 5px 8px; }
   .product h3 { font-size: 17px; }
-  .feature > img { height: auto; max-height: none; aspect-ratio: 10 / 9; }
+  .feature > img { height: auto; max-height: none; aspect-ratio: 1 / 1; }
   .storyimage img { height: 220px; }
   .hours-row { align-items: start; }
 }
