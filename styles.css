@@ -1703,3 +1703,11 @@ body.rtl .scroll-cue {
 @media (pointer: coarse) {
   .hero-3d-stage { cursor: default; }
 }
+
+/* Keep off-canvas UI and moving marquee content from expanding the document width. */
+html {
+  overflow-x: clip;
+}
+@supports not (overflow: clip) {
+  html { overflow-x: hidden; }
+}
