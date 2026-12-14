@@ -22,7 +22,8 @@
   let lastQualityChange = 0;
   let currentDpr = 1;
   let maxDpr = 2;
-  let minDpr = 1.1;
+  let minDpr = 1;
+  let heroScrollProgress = 0;
   let width = 1;
   let height = 1;
   let THREE;
@@ -35,6 +36,7 @@
   let reducedMotionHandler;
   let pointerMoveHandler;
   let pointerLeaveHandler;
+  let scrollHandler;
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -47,8 +49,9 @@
     }
 
     const isMobile = mobileQuery.matches;
+    const deviceDpr = window.devicePixelRatio || 1;
     maxDpr = isMobile ? 1.65 : 2;
-    minDpr = isMobile ? 1.08 : 1.25;
+    minDpr = isMobile ? Math.min(deviceDpr, 1) : Math.min(deviceDpr, 1.25);
 
     try {
       renderer = new THREE.WebGLRenderer({
@@ -66,7 +69,8 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    currentDpr = clamp(deviceDpr, minDpr, maxDpr);
+    renderer.setPixelRatio(currentDpr);
     renderer.domElement.className = "hero-3d-canvas";
     renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.domElement.setAttribute("role", "presentation");
@@ -561,10 +565,11 @@
         pointer.x += (pointer.targetX - pointer.x) * 0.055;
         pointer.y += (pointer.targetY - pointer.y) * 0.055;
 
-        cup.rotation.y = -0.2 + pointer.x * 0.18 + Math.sin(elapsed * 0.28) * 0.065;
-        cup.rotation.x = 0.035 - pointer.y * 0.1 + Math.sin(elapsed * 0.55) * 0.014;
-        cup.rotation.z = pointer.x * -0.025;
-        cup.position.y = -0.08 + Math.sin(elapsed * 0.82) * 0.045;
+        const scrollTurn = heroScrollProgress * 0.52;
+        cup.rotation.y = -0.2 + pointer.x * 0.2 + Math.sin(elapsed * 0.3) * 0.085 + scrollTurn;
+        cup.rotation.x = 0.035 - pointer.y * 0.11 + Math.sin(elapsed * 0.62) * 0.02 + heroScrollProgress * 0.035;
+        cup.rotation.z = pointer.x * -0.03;
+        cup.position.y = -0.08 + Math.sin(elapsed * 0.88) * 0.055 + heroScrollProgress * 0.12;
 
         steamGroup.children.forEach((mesh) => {
           const phase = mesh.userData.phase;
@@ -578,10 +583,10 @@
         });
 
         floaters.forEach((item, index) => {
-          item.object.rotation.y += delta * item.spin;
-          item.object.rotation.x += delta * 0.12;
-          item.object.position.y = item.y + Math.sin(elapsed * 0.72 + index) * 0.075;
-          item.object.position.x = item.x + Math.sin(elapsed * 0.38 + index * 0.8) * 0.035;
+          item.object.rotation.y += delta * item.spin * 1.2;
+          item.object.rotation.x += delta * 0.16;
+          item.object.position.y = item.y + Math.sin(elapsed * 0.78 + index) * 0.105;
+          item.object.position.x = item.x + Math.sin(elapsed * 0.42 + index * 0.8) * 0.055 + heroScrollProgress * (index % 2 ? 0.05 : -0.05);
         });
       } else {
         cup.rotation.set(0.035, -0.2, 0);
@@ -612,6 +617,8 @@
       renderer.setAnimationLoop(null);
       animationRunning = false;
       lastFrameTime = 0;
+      qualityFrames = 0;
+      qualityWindowStart = 0;
     }
 
     function updatePointer(event) {
@@ -657,6 +664,14 @@
     };
     document.addEventListener("visibilitychange", visibilityHandler);
 
+    scrollHandler = () => {
+      const rect = mount.getBoundingClientRect();
+      const travel = Math.max(1, rect.height * 0.9);
+      heroScrollProgress = clamp(-rect.top / travel, 0, 1);
+    };
+    window.addEventListener("scroll", scrollHandler, { passive: true });
+    scrollHandler();
+
     reducedMotionHandler = () => {
       stop();
       if (reducedMotion.matches) {
@@ -695,6 +710,7 @@
       if (resizeObserver) resizeObserver.disconnect();
       if (visibilityObserver) visibilityObserver.disconnect();
       window.removeEventListener("resize", resizeHandler);
+      window.removeEventListener("scroll", scrollHandler);
       document.removeEventListener("visibilitychange", visibilityHandler);
       reducedMotion.removeEventListener("change", reducedMotionHandler);
       mount.removeEventListener("pointermove", pointerMoveHandler);
