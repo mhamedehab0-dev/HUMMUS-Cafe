@@ -6,7 +6,6 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileQuery = window.matchMedia("(max-width: 700px)");
-  const coarsePointer = window.matchMedia("(pointer: coarse)");
 
   let renderer;
   let resizeObserver;
@@ -809,8 +808,10 @@
     reducedMotionHandler = () => {
       stop();
       if (reducedMotion.matches) {
-        pointer.targetX = 0;
-        pointer.targetY = 0;
+        pointer.yaw = -0.2;
+        pointer.targetYaw = -0.2;
+        pointer.pitch = 0;
+        pointer.targetPitch = 0;
         renderFrame(performance.now());
       } else {
         start();
