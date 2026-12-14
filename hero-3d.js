@@ -77,9 +77,10 @@
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
-    camera.position.set(0.12, 0.32, 7.9);
-    camera.lookAt(0, 0.05, 0);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+    // Slightly elevated product angle keeps the latte art visible instead of edge-on.
+    camera.position.set(0.1, 2.55, 8.05);
+    camera.lookAt(0, 0.08, 0);
 
     scene.add(new THREE.HemisphereLight(0xffead5, 0x3a2114, 1.75));
 
@@ -106,114 +107,141 @@
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Canvas texture context is unavailable.");
 
-      const scale = 1;
-      context.scale(scale, scale);
       context.save();
       context.beginPath();
       context.arc(512, 512, 506, 0, Math.PI * 2);
       context.clip();
 
-      const coffee = context.createRadialGradient(390, 330, 20, 512, 512, 640);
-      coffee.addColorStop(0, "#d8a273");
-      coffee.addColorStop(0.34, "#a9653d");
-      coffee.addColorStop(0.72, "#65331e");
+      // Deep espresso crema with a warm caramel highlight in the centre.
+      const coffee = context.createRadialGradient(430, 360, 45, 512, 512, 660);
+      coffee.addColorStop(0, "#dba875");
+      coffee.addColorStop(0.25, "#bd8050");
+      coffee.addColorStop(0.57, "#874b2d");
+      coffee.addColorStop(0.84, "#562b1b");
       coffee.addColorStop(1, "#32170f");
       context.fillStyle = coffee;
       context.fillRect(0, 0, 1024, 1024);
 
-      const crema = context.createRadialGradient(512, 512, 345, 512, 512, 508);
-      crema.addColorStop(0, "rgba(255,231,199,0)");
-      crema.addColorStop(0.78, "rgba(255,220,179,0.04)");
-      crema.addColorStop(0.94, "rgba(239,182,124,0.34)");
-      crema.addColorStop(1, "rgba(54,25,14,0.44)");
+      const crema = context.createRadialGradient(512, 505, 310, 512, 512, 510);
+      crema.addColorStop(0, "rgba(255,228,190,0)");
+      crema.addColorStop(0.72, "rgba(255,221,181,0.05)");
+      crema.addColorStop(0.91, "rgba(238,177,116,0.28)");
+      crema.addColorStop(1, "rgba(35,15,9,0.68)");
       context.fillStyle = crema;
       context.fillRect(0, 0, 1024, 1024);
 
-      for (let i = 0; i < 220; i += 1) {
+      // Fine crema freckles around the outer ring, leaving the latte-art area clean.
+      for (let i = 0; i < 150; i += 1) {
         const angle = i * 2.3999632297;
-        const radius = 350 + ((i * 37) % 130);
+        const radius = 390 + ((i * 29) % 95);
         const x = 512 + Math.cos(angle) * radius;
         const y = 512 + Math.sin(angle) * radius;
         context.beginPath();
-        context.fillStyle = i % 3 === 0 ? "rgba(255,239,216,0.25)" : "rgba(49,22,13,0.15)";
-        context.arc(x, y, 1 + ((i * 11) % 7) * 0.28, 0, Math.PI * 2);
+        context.fillStyle = i % 2 === 0 ? "rgba(255,240,218,0.2)" : "rgba(42,18,10,0.17)";
+        context.arc(x, y, 1.2 + ((i * 7) % 5) * 0.35, 0, Math.PI * 2);
         context.fill();
       }
 
-      const milk = context.createLinearGradient(330, 150, 690, 850);
-      milk.addColorStop(0, "#fffef6");
-      milk.addColorStop(0.48, "#fff0d9");
-      milk.addColorStop(0.82, "#e9cda7");
-      milk.addColorStop(1, "#cfa77b");
+      const foam = context.createLinearGradient(360, 230, 690, 820);
+      foam.addColorStop(0, "#fffef5");
+      foam.addColorStop(0.44, "#fff2dc");
+      foam.addColorStop(0.82, "#f1d5ad");
+      foam.addColorStop(1, "#dcb98c");
 
-      context.lineJoin = "round";
       context.lineCap = "round";
+      context.lineJoin = "round";
 
-      for (let i = 0; i < 8; i += 1) {
-        const y = 820 - i * 72;
-        const spread = 158 - i * 12;
+      // A clear rosetta: layered leaves flowing into the heart, with dark crema channels.
+      context.save();
+      context.shadowColor = "rgba(255,245,222,0.2)";
+      context.shadowBlur = 12;
+      context.beginPath();
+      context.moveTo(512, 800);
+      context.bezierCurveTo(465, 708, 405, 614, 382, 510);
+      context.bezierCurveTo(360, 409, 423, 348, 512, 320);
+      context.bezierCurveTo(601, 348, 664, 409, 642, 510);
+      context.bezierCurveTo(619, 614, 559, 708, 512, 800);
+      context.closePath();
+      context.fillStyle = foam;
+      context.fill();
+      context.restore();
+
+      // Alternating feather leaves, each with a little espresso channel for definition.
+      for (let i = 0; i < 6; i += 1) {
+        const y = 680 - i * 58;
+        const spread = 112 - i * 7;
         for (const side of [-1, 1]) {
           context.beginPath();
-          context.moveTo(512, y + 28);
+          context.moveTo(512, y + 36);
           context.bezierCurveTo(
-            512 + side * spread * 0.22, y - 2,
-            512 + side * spread * 0.7, y - 12,
-            512 + side * spread, y - 52
+            512 + side * 26, y + 5,
+            512 + side * (spread - 12), y - 2,
+            512 + side * spread, y - 48
           );
           context.bezierCurveTo(
-            512 + side * spread * 0.8, y + 10,
-            512 + side * spread * 0.32, y + 32,
-            512, y + 28
+            512 + side * (spread - 35), y - 37,
+            512 + side * 40, y - 3,
+            512, y + 36
           );
           context.closePath();
-          context.globalAlpha = 0.96;
-          context.fillStyle = milk;
+          context.fillStyle = i % 2 === 0 ? "#fffdf2" : "#f5e4c9";
+          context.globalAlpha = 0.97;
           context.fill();
-          context.globalAlpha = 0.72;
-          context.lineWidth = 3;
-          context.strokeStyle = "#fff9ed";
+          context.globalAlpha = 0.62;
+          context.lineWidth = 4;
+          context.strokeStyle = "#9c603b";
           context.stroke();
         }
       }
-
-      const heart = context.createLinearGradient(390, 300, 650, 700);
-      heart.addColorStop(0, "#fffef7");
-      heart.addColorStop(0.56, "#fff1dc");
-      heart.addColorStop(1, "#e5c49c");
       context.globalAlpha = 1;
+
+      // Crisp central heart, deliberately larger and brighter so it reads on mobile.
+      const heart = context.createLinearGradient(390, 300, 650, 705);
+      heart.addColorStop(0, "#fffef8");
+      heart.addColorStop(0.55, "#fff1d9");
+      heart.addColorStop(1, "#e9c99f");
       context.beginPath();
-      context.moveTo(512, 680);
-      context.bezierCurveTo(452, 622, 330, 542, 324, 430);
-      context.bezierCurveTo(318, 326, 430, 274, 512, 383);
-      context.bezierCurveTo(594, 274, 706, 326, 700, 430);
-      context.bezierCurveTo(694, 542, 572, 622, 512, 680);
+      context.moveTo(512, 690);
+      context.bezierCurveTo(445, 628, 322, 548, 315, 430);
+      context.bezierCurveTo(307, 322, 432, 276, 512, 390);
+      context.bezierCurveTo(592, 276, 717, 322, 709, 430);
+      context.bezierCurveTo(702, 548, 579, 628, 512, 690);
       context.closePath();
       context.fillStyle = heart;
-      context.shadowColor = "rgba(255,245,224,0.25)";
+      context.shadowColor = "rgba(255,247,228,0.35)";
       context.shadowBlur = 18;
       context.fill();
       context.shadowBlur = 0;
-      context.lineWidth = 6;
-      context.strokeStyle = "rgba(255,252,241,0.92)";
+      context.lineWidth = 9;
+      context.strokeStyle = "rgba(255,253,244,0.98)";
       context.stroke();
 
+      // Inner heart contour and the final milk-pour tail.
       context.beginPath();
-      context.moveTo(512, 630);
-      context.bezierCurveTo(460, 574, 394, 518, 390, 438);
-      context.bezierCurveTo(386, 384, 440, 363, 512, 444);
-      context.bezierCurveTo(584, 363, 638, 384, 634, 438);
-      context.bezierCurveTo(630, 518, 564, 574, 512, 630);
-      context.lineWidth = 5;
-      context.strokeStyle = "rgba(255,255,247,0.68)";
-      context.stroke();
-
-      context.beginPath();
-      context.moveTo(420, 720);
-      context.quadraticCurveTo(512, 758, 604, 720);
+      context.moveTo(512, 635);
+      context.bezierCurveTo(458, 585, 383, 516, 379, 438);
+      context.bezierCurveTo(376, 381, 438, 352, 512, 441);
+      context.bezierCurveTo(586, 352, 648, 381, 645, 438);
+      context.bezierCurveTo(641, 516, 566, 585, 512, 635);
       context.lineWidth = 7;
-      context.strokeStyle = "rgba(255,244,223,0.72)";
+      context.strokeStyle = "rgba(255,255,247,0.82)";
       context.stroke();
 
+      context.beginPath();
+      context.moveTo(512, 790);
+      context.bezierCurveTo(488, 833, 470, 847, 454, 854);
+      context.moveTo(512, 790);
+      context.bezierCurveTo(536, 833, 554, 847, 570, 854);
+      context.lineWidth = 7;
+      context.strokeStyle = "#f8e7ca";
+      context.stroke();
+
+      // Thin dark crema ring gives the white art a sharper silhouette.
+      context.beginPath();
+      context.arc(512, 512, 494, 0, Math.PI * 2);
+      context.lineWidth = 14;
+      context.strokeStyle = "rgba(61,27,15,0.48)";
+      context.stroke();
       context.restore();
 
       const texture = new THREE.CanvasTexture(canvas);
@@ -477,17 +505,21 @@
     }
 
     const garnish = [
-      { object: createCoffeeBean(0x4b2416, 1.0), x: -2.0, y: 0.9, z: 0.2, spin: 0.5 },
-      { object: createCoffeeBean(0x63351e, 0.78), x: 2.0, y: 0.62, z: -0.3, spin: -0.42 },
-      { object: createCoffeeBean(0x3b1b11, 0.86), x: -1.9, y: -0.85, z: 0.5, spin: 0.38 },
-      { object: createCoffeeBean(0x744126, 0.72), x: 1.92, y: -1.0, z: 0.1, spin: -0.54 },
-      { object: createPistachio(1.0), x: -1.55, y: 1.7, z: 0.25, spin: 0.34 },
-      { object: createPistachio(0.82), x: 1.64, y: 1.72, z: -0.35, spin: -0.3 },
-      { object: createPistachio(0.74), x: 2.12, y: -0.1, z: 0.4, spin: 0.46 }
+      { object: createCoffeeBean(0x4b2416, 1.08), radiusX: 2.25, radiusZ: 1.2, height: 1.28, phase: 0.1, orbitSpeed: 0.24, spin: 0.48 },
+      { object: createCoffeeBean(0x63351e, 0.92), radiusX: 2.42, radiusZ: 1.28, height: 0.5, phase: 1.7, orbitSpeed: -0.31, spin: -0.42 },
+      { object: createCoffeeBean(0x3b1b11, 0.98), radiusX: 2.12, radiusZ: 1.05, height: -0.9, phase: 3.2, orbitSpeed: 0.36, spin: 0.38 },
+      { object: createCoffeeBean(0x744126, 0.88), radiusX: 2.5, radiusZ: 1.32, height: -0.25, phase: 4.55, orbitSpeed: -0.27, spin: -0.54 },
+      { object: createPistachio(1.05), radiusX: 2.2, radiusZ: 1.15, height: 1.95, phase: 0.9, orbitSpeed: -0.2, spin: 0.34 },
+      { object: createPistachio(0.92), radiusX: 2.35, radiusZ: 1.22, height: -1.65, phase: 2.55, orbitSpeed: 0.25, spin: -0.3 },
+      { object: createPistachio(0.86), radiusX: 2.55, radiusZ: 1.35, height: 0.05, phase: 5.3, orbitSpeed: -0.34, spin: 0.46 }
     ];
 
     garnish.forEach((item, index) => {
-      item.object.position.set(item.x, item.y, item.z);
+      item.object.position.set(
+        Math.cos(item.phase) * item.radiusX,
+        item.height,
+        Math.sin(item.phase) * item.radiusZ
+      );
       item.object.rotation.set(index * 0.24, index * 0.38, index * 0.16);
       scene.add(item.object);
       floaters.push(item);
@@ -567,7 +599,7 @@
 
         const scrollTurn = heroScrollProgress * 0.52;
         cup.rotation.y = -0.2 + pointer.x * 0.2 + Math.sin(elapsed * 0.3) * 0.085 + scrollTurn;
-        cup.rotation.x = 0.035 - pointer.y * 0.11 + Math.sin(elapsed * 0.62) * 0.02 + heroScrollProgress * 0.035;
+        cup.rotation.x = 0.18 - pointer.y * 0.12 + Math.sin(elapsed * 0.62) * 0.025 + heroScrollProgress * 0.045;
         cup.rotation.z = pointer.x * -0.03;
         cup.position.y = -0.08 + Math.sin(elapsed * 0.88) * 0.055 + heroScrollProgress * 0.12;
 
@@ -583,13 +615,16 @@
         });
 
         floaters.forEach((item, index) => {
+          const angle = item.phase + elapsed * item.orbitSpeed + heroScrollProgress * 0.22;
           item.object.rotation.y += delta * item.spin * 1.2;
           item.object.rotation.x += delta * 0.16;
-          item.object.position.y = item.y + Math.sin(elapsed * 0.78 + index) * 0.105;
-          item.object.position.x = item.x + Math.sin(elapsed * 0.42 + index * 0.8) * 0.055 + heroScrollProgress * (index % 2 ? 0.05 : -0.05);
+          item.object.rotation.z = Math.sin(elapsed * 0.7 + item.phase) * 0.18;
+          item.object.position.x = Math.cos(angle) * item.radiusX;
+          item.object.position.z = Math.sin(angle) * item.radiusZ;
+          item.object.position.y = item.height + Math.sin(elapsed * 0.85 + index * 0.9) * 0.16;
         });
       } else {
-        cup.rotation.set(0.035, -0.2, 0);
+        cup.rotation.set(0.18, -0.2, 0);
         cup.position.y = -0.08;
         steamGroup.children.forEach((mesh) => {
           mesh.material.opacity = 0.13;
