@@ -670,12 +670,12 @@
 
       // The center crease has a dark recessed line and two roasted, raised edges.
       const grooveCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.226, -0.125, 0.052),
-        new THREE.Vector3(-0.145, -0.075, 0.082),
-        new THREE.Vector3(-0.055, -0.018, 0.096),
-        new THREE.Vector3(0.045, 0.043, 0.094),
-        new THREE.Vector3(0.145, 0.105, 0.075),
-        new THREE.Vector3(0.224, 0.137, 0.043)
+        new THREE.Vector3(-0.22, -0.015, 0.039),
+        new THREE.Vector3(-0.145, -0.012, 0.074),
+        new THREE.Vector3(-0.055, -0.004, 0.09),
+        new THREE.Vector3(0.045, 0.005, 0.09),
+        new THREE.Vector3(0.145, 0.014, 0.075),
+        new THREE.Vector3(0.22, 0.02, 0.04)
       ]);
       const groove = new THREE.Mesh(
         new THREE.TubeGeometry(grooveCurve, 48, 0.012, 8, false),
@@ -696,12 +696,12 @@
       });
       [-1, 1].forEach((side) => {
         const lipCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-0.205, -0.125 + side * 0.012, 0.053),
-          new THREE.Vector3(-0.13, -0.075 + side * 0.012, 0.083),
-          new THREE.Vector3(-0.045, -0.018 + side * 0.012, 0.097),
-          new THREE.Vector3(0.06, 0.043 + side * 0.012, 0.095),
-          new THREE.Vector3(0.15, 0.105 + side * 0.012, 0.076),
-          new THREE.Vector3(0.205, 0.132 + side * 0.012, 0.045)
+          new THREE.Vector3(-0.205, -0.015 + side * 0.009, 0.041),
+          new THREE.Vector3(-0.13, -0.012 + side * 0.009, 0.077),
+          new THREE.Vector3(-0.045, -0.004 + side * 0.009, 0.092),
+          new THREE.Vector3(0.06, 0.005 + side * 0.009, 0.092),
+          new THREE.Vector3(0.15, 0.014 + side * 0.009, 0.077),
+          new THREE.Vector3(0.205, 0.02 + side * 0.009, 0.042)
         ]);
         const lip = new THREE.Mesh(
           new THREE.TubeGeometry(lipCurve, 40, 0.0048, 6, false),
@@ -1173,10 +1173,15 @@
           materials.forEach((material) => {
             if (disposedMaterials.has(material)) return;
             disposedMaterials.add(material);
-            if (material.map && !disposedTextures.has(material.map)) {
-              disposedTextures.add(material.map);
-              material.map.dispose();
-            }
+            [
+              "map", "bumpMap", "normalMap", "roughnessMap", "metalnessMap",
+              "aoMap", "emissiveMap", "alphaMap", "displacementMap", "lightMap"
+            ].forEach((textureKey) => {
+              const texture = material[textureKey];
+              if (!texture || disposedTextures.has(texture)) return;
+              disposedTextures.add(texture);
+              texture.dispose();
+            });
             material.dispose();
           });
         }
