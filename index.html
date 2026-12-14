@@ -8,7 +8,6 @@
 <title>HUMMUS — More Than Just Coffee.</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="assets/vendor/three.module.js">
 <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -26,19 +25,9 @@
 <div class="hero-actions"><a class="button" href="#menu">Explore the menu ↗</a><a class="textlink" href="#story">Our story <span aria-hidden="true">↗</span></a></div>
 <div class="hero-copy-meta"><span>SMALL RITUALS. BIG FEELING.</span><span>EST. FOR THE CURIOUS</span></div>
 </div><div class="hero-art">
-<div class="hero-orbit" aria-hidden="true"></div>
-<div class="hero-3d-stage" id="hero3d" role="img" aria-label="A realistic three-dimensional wide latte bowl with rosetta latte art, soft rising steam, coffee beans and pistachios">
-  <div class="hero-3d-fallback" aria-hidden="true">
-    <div class="hero-cup photo-cup">
-      <img src="https://images.unsplash.com/photo-1766610953352-69d6f26d7f28?auto=format&fit=crop&fm=jpg&q=85&w=1500" alt="" width="1500" height="1875" fetchpriority="high">
-      <svg class="steam-overlay" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path class="steam-line steam-one" d="M72 145 C48 120 94 104 72 78 C56 59 72 43 82 22"/><path class="steam-line steam-two" d="M120 151 C96 126 144 108 120 82 C102 61 122 44 130 17"/><path class="steam-line steam-three" d="M168 145 C144 120 190 104 168 78 C152 59 168 43 178 22"/></svg>
-    </div>
-  </div>
-  <div class="hero-3d-kicker" aria-hidden="true"><span class="hero-3d-dot"></span> POURED WITH CURIOSITY</div>
-  <div class="hero-3d-spec" aria-hidden="true">01 <span>—</span> SIGNATURE RITUAL</div>
-  <div class="hero-3d-caption" aria-hidden="true"><span>HUMMUS</span><i></i><small>COFFEE · BAKERY · OTHER GOOD THINGS</small></div>
-</div>
-<div class="hero-note">A LITTLE<br>MORE THAN<br>COFFEE.</div>
+  <figure class="hero-photo-stage">
+    <img class="hero-photo-image" src="assets/hero-latte.webp" alt="A wide cream ceramic latte bowl with a heart-shaped latte art, soft rising steam, floating coffee beans and pistachios." width="1280" height="720" fetchpriority="high" decoding="async">
+  </figure>
 </div>
 <div class="scroll-cue">Scroll to explore</div></section>
 <div class="marquee" aria-label="HUMMUS café motto"><span aria-hidden="true">COFFEE FOR THE CURIOUS <b>✳</b> BAKED WITH FEELING <b>✳</b> STAY A LITTLE LONGER <b>✳</b> COFFEE FOR THE CURIOUS <b>✳</b> BAKED WITH FEELING <b>✳</b> STAY A LITTLE LONGER <b>✳</b></span></div>
@@ -58,4 +47,4 @@
 </main>
 <footer class="footer"><div class="wrap"><div class="footergrid"><div><div class="logo brandlink"><img src="assets/logo.svg" alt=""><span>HUMMUS</span></div><p>Coffee · Bakery · Other good things.<br>Made for the little pauses in life.</p></div><div class="footerlinks"><a href="#menu">Menu</a><a href="#bakery">Bakery</a><a href="#story">Our story</a><a href="#home">Back to top ↑</a></div></div><div class="copyright">© 2026 HUMMUS — Open daily, 08:00 AM–12:00 AM. Breakfast is served 08:00–10:00 AM only.</div></div></footer>
 <div class="drawerback" id="drawerback" aria-hidden="true"></div><aside class="drawer" id="drawer" aria-label="Shopping basket" aria-labelledby="drawerTitle" aria-describedby="cartnote" aria-modal="true" role="dialog" aria-hidden="true" inert><div class="drawerhead"><h2 id="drawerTitle">Your little bag</h2><button type="button" class="close" id="cartclose" aria-label="Close basket">×</button></div><div class="cartitems" id="cartitems"></div><div class="cartfoot"><div class="total"><span>Total</span><span id="total">0 EGP</span></div><button class="button checkout" id="checkout" type="button">Copy order details</button><p class="cart-note" id="cartnote">Copies your order summary. Orders are not sent from this website.</p></div></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js" defer></script><script type="module" src="latte-3d.js"></script><script type="module" src="hero-3d.js"></script></body></html>
+<script src="app.js" defer></script><script type="module" src="latte-3d.js"></script></body></html>
