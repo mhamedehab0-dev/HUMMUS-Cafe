@@ -56,6 +56,19 @@ ar:{skip:'تخطي إلى المحتوى',top:'مفتوحين يومياً من 
 };
 function applyLanguage(){
  const t=languageCopy[siteLang],ar=siteLang==='ar';
+ const heroMark=document.querySelector('.hero-copy-mark');
+ if(heroMark)heroMark.innerHTML='<i></i> '+(ar?'HUMMUS / ثقافة القهوة':'HUMMUS / COFFEE CULTURE');
+ const heroMeta=document.querySelectorAll('.hero-copy-meta span');
+ if(heroMeta[0])heroMeta[0].textContent=ar?'طقوس صغيرة. إحساس كبير.':'SMALL RITUALS. BIG FEELING.';
+ if(heroMeta[1])heroMeta[1].textContent=ar?'صُنع للفضوليين':'EST. FOR THE CURIOUS';
+ const heroKicker=document.querySelector('.hero-3d-kicker');
+ if(heroKicker)heroKicker.innerHTML='<span class="hero-3d-dot"></span> '+(ar?'مُحضّر بفضول':'POURED WITH CURIOSITY');
+ const heroSpec=document.querySelector('.hero-3d-spec');
+ if(heroSpec)heroSpec.innerHTML='01 <span>—</span> '+(ar?'طقس مميز':'SIGNATURE RITUAL');
+ const heroCaption=document.querySelector('.hero-3d-caption small');
+ if(heroCaption)heroCaption.textContent=t.tag;
+ const heroStage=document.querySelector('#hero3d');
+ if(heroStage)heroStage.setAttribute('aria-label',ar?'مشهد ثلاثي الأبعاد لفنجان لاتيه من حمص مع رغوة وبخار وحبوب قهوة وفستق':'A realistic three-dimensional HUMMUS latte cup with crema art, rising steam, coffee beans and pistachios');
  document.querySelector('#skipLink').textContent=t.skip;
  document.documentElement.lang=siteLang;document.documentElement.dir=ar?'rtl':'ltr';document.body.classList.toggle('rtl',ar);
  document.title=ar?'حمص — قهوة ومخبوزات وحاجات حلوة':'HUMMUS — Coffee, without the ordinary.';document.querySelector('meta[name="description"]').content=ar?'حمص — قهوة ومخبوزات ونكهات مختلفة ولحظات حلوة.':'HUMMUS — coffee, small rituals, and good things baked daily.';
