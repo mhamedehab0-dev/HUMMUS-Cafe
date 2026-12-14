@@ -518,51 +518,316 @@
       }
     });
 
+    let coffeeBeanMaps = null;
+    let pistachioShellMaps = null;
+    let pistachioKernelMaps = null;
+
+    function createSurfaceMaps(kind) {
+      const width = 512;
+      const height = 256;
+      const colorCanvas = document.createElement("canvas");
+      colorCanvas.width = width;
+      colorCanvas.height = height;
+      const colorContext = colorCanvas.getContext("2d");
+      if (!colorContext) throw new Error("Surface texture context is unavailable.");
+
+      const bumpCanvas = document.createElement("canvas");
+      bumpCanvas.width = width;
+      bumpCanvas.height = height;
+      const bumpContext = bumpCanvas.getContext("2d");
+      if (!bumpContext) throw new Error("Surface bump context is unavailable.");
+
+      const isBean = kind === "bean";
+      const base = colorContext.createLinearGradient(0, 0, width, height);
+      if (isBean) {
+        base.addColorStop(0, "#d0d0d0");
+        base.addColorStop(0.28, "#9e9e9e");
+        base.addColorStop(0.56, "#c3c3c3");
+        base.addColorStop(1, "#858585");
+      } else if (kind === "shell") {
+        base.addColorStop(0, "#efefef");
+        base.addColorStop(0.45, "#c9c9c9");
+        base.addColorStop(1, "#a9a9a9");
+      } else {
+        base.addColorStop(0, "#e9e9e9");
+        base.addColorStop(0.48, "#bdbdbd");
+        base.addColorStop(1, "#d8d8d8");
+      }
+      colorContext.fillStyle = base;
+      colorContext.fillRect(0, 0, width, height);
+
+      // Deterministic pores, roasting flecks and subtle natural streaks.
+      const random = (seed) => {
+        const value = Math.sin(seed * 127.1 + (isBean ? 11.7 : kind === "shell" ? 37.1 : 71.9)) * 43758.5453;
+        return value - Math.floor(value);
+      };
+
+      const speckCount = isBean ? 1900 : kind === "shell" ? 1250 : 900;
+      for (let i = 0; i < speckCount; i += 1) {
+        const x = random(i + 1) * width;
+        const y = random(i + 2101) * height;
+        const radius = isBean ? 0.35 + random(i + 4301) * 1.4 : 0.3 + random(i + 6301) * 1.1;
+        const shade = Math.round(92 + random(i + 8501) * 118);
+        const alpha = isBean ? 0.055 + random(i + 10101) * 0.12 : 0.035 + random(i + 12101) * 0.11;
+        colorContext.beginPath();
+        colorContext.fillStyle = `rgba(${shade},${shade},${shade},${alpha})`;
+        colorContext.ellipse(x, y, radius * (isBean ? 1.8 : 1.15), radius, random(i + 14101) * Math.PI, 0, Math.PI * 2);
+        colorContext.fill();
+      }
+
+      // Long grain lines catch the light as the small objects rotate.
+      const streakCount = isBean ? 44 : kind === "shell" ? 56 : 32;
+      for (let i = 0; i < streakCount; i += 1) {
+        const x = random(i + 16101) * width;
+        const y = random(i + 18101) * height;
+        const length = (isBean ? 8 : 5) + random(i + 20101) * (isBean ? 42 : 26);
+        const bend = (random(i + 22101) - 0.5) * 10;
+        colorContext.beginPath();
+        colorContext.moveTo(x, y);
+        colorContext.quadraticCurveTo(x + length * 0.5, y + bend, x + length, y + bend * 0.35);
+        colorContext.strokeStyle = isBean
+          ? `rgba(45,45,45,${0.045 + random(i + 24101) * 0.08})`
+          : kind === "shell"
+            ? `rgba(82,82,82,${0.035 + random(i + 26101) * 0.07})`
+            : `rgba(72,72,72,${0.035 + random(i + 28101) * 0.055})`;
+        colorContext.lineWidth = 0.45 + random(i + 30101) * 1.1;
+        colorContext.stroke();
+      }
+
+      if (isBean) {
+        const shine = colorContext.createRadialGradient(130, 75, 5, 180, 110, 190);
+        shine.addColorStop(0, "rgba(255,255,255,0.13)");
+        shine.addColorStop(1, "rgba(255,255,255,0)");
+        colorContext.fillStyle = shine;
+        colorContext.fillRect(0, 0, width, height);
+      } else if (kind === "kernel") {
+        const flesh = colorContext.createRadialGradient(210, 90, 8, 260, 128, 230);
+        flesh.addColorStop(0, "rgba(255,255,255,0.18)");
+        flesh.addColorStop(0.65, "rgba(255,255,255,0.015)");
+        flesh.addColorStop(1, "rgba(30,30,30,0.10)");
+        colorContext.fillStyle = flesh;
+        colorContext.fillRect(0, 0, width, height);
+      }
+
+      bumpContext.fillStyle = "#808080";
+      bumpContext.fillRect(0, 0, width, height);
+      const bumpSpecks = isBean ? 2200 : 1500;
+      for (let i = 0; i < bumpSpecks; i += 1) {
+        const x = random(i + 32001) * width;
+        const y = random(i + 34001) * height;
+        const radius = 0.25 + random(i + 36001) * (isBean ? 1.5 : 1.1);
+        const light = Math.round(92 + random(i + 38001) * 75);
+        bumpContext.beginPath();
+        bumpContext.fillStyle = `rgba(${light},${light},${light},0.28)`;
+        bumpContext.ellipse(x, y, radius * 1.5, radius, random(i + 40001) * Math.PI, 0, Math.PI * 2);
+        bumpContext.fill();
+      }
+
+      const map = new THREE.CanvasTexture(colorCanvas);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      map.needsUpdate = true;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      bumpMap.needsUpdate = true;
+
+      return { map, bumpMap };
+    }
+
     function createCoffeeBean(color, scale) {
+      if (!coffeeBeanMaps) coffeeBeanMaps = createSurfaceMaps("bean");
       const bean = new THREE.Group();
-      const shellMaterial = new THREE.MeshStandardMaterial({
+
+      // Slightly tapered, asymmetrical oval rather than a perfect sphere.
+      const beanGeometry = new THREE.SphereGeometry(0.18, 48, 32);
+      const positions = beanGeometry.attributes.position;
+      for (let i = 0; i < positions.count; i += 1) {
+        const x = positions.getX(i);
+        const y = positions.getY(i);
+        const z = positions.getZ(i);
+        const taper = 1 - 0.19 * Math.pow(Math.abs(x) / 0.18, 2.15);
+        positions.setY(i, y * taper + 0.006 * Math.sin(x * 19));
+        positions.setZ(i, z * taper);
+      }
+      beanGeometry.computeVertexNormals();
+
+      const shellMaterial = new THREE.MeshPhysicalMaterial({
         color: color,
-        roughness: 0.42,
-        metalness: 0.02
+        map: coffeeBeanMaps.map,
+        bumpMap: coffeeBeanMaps.bumpMap,
+        bumpScale: 0.014,
+        roughness: 0.52,
+        metalness: 0.015,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.48
       });
-      const shell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.18, 28, 20),
-        shellMaterial
-      );
-      shell.scale.set(1.3, 0.78, 0.48);
+      const shell = new THREE.Mesh(beanGeometry, shellMaterial);
+      shell.scale.set(1.38, 0.86, 0.52);
+      shell.castShadow = true;
+      shell.receiveShadow = true;
       bean.add(shell);
 
+      // The center crease has a dark recessed line and two roasted, raised edges.
       const grooveCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.12, -0.12, 0.075),
-        new THREE.Vector3(-0.055, -0.055, 0.09),
-        new THREE.Vector3(0.015, 0.015, 0.09),
-        new THREE.Vector3(0.105, 0.12, 0.06)
+        new THREE.Vector3(-0.226, -0.125, 0.052),
+        new THREE.Vector3(-0.145, -0.075, 0.082),
+        new THREE.Vector3(-0.055, -0.018, 0.096),
+        new THREE.Vector3(0.045, 0.043, 0.094),
+        new THREE.Vector3(0.145, 0.105, 0.075),
+        new THREE.Vector3(0.224, 0.137, 0.043)
       ]);
       const groove = new THREE.Mesh(
-        new THREE.TubeGeometry(grooveCurve, 24, 0.012, 6, false),
-        new THREE.MeshBasicMaterial({ color: 0x2a120b, transparent: true, opacity: 0.62 })
+        new THREE.TubeGeometry(grooveCurve, 48, 0.012, 8, false),
+        new THREE.MeshStandardMaterial({
+          color: 0x1c0c07,
+          roughness: 0.92,
+          metalness: 0,
+          transparent: true,
+          opacity: 0.94
+        })
       );
       bean.add(groove);
+
+      const lipMaterial = new THREE.MeshStandardMaterial({
+        color: 0x9b5b35,
+        roughness: 0.7,
+        metalness: 0.01
+      });
+      [-1, 1].forEach((side) => {
+        const lipCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.205, -0.125 + side * 0.012, 0.053),
+          new THREE.Vector3(-0.13, -0.075 + side * 0.012, 0.083),
+          new THREE.Vector3(-0.045, -0.018 + side * 0.012, 0.097),
+          new THREE.Vector3(0.06, 0.043 + side * 0.012, 0.095),
+          new THREE.Vector3(0.15, 0.105 + side * 0.012, 0.076),
+          new THREE.Vector3(0.205, 0.132 + side * 0.012, 0.045)
+        ]);
+        const lip = new THREE.Mesh(
+          new THREE.TubeGeometry(lipCurve, 40, 0.0048, 6, false),
+          lipMaterial
+        );
+        bean.add(lip);
+      });
+
+      // Small soft roast highlights help the bean read as glossy but not plastic.
+      const glintCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.13, 0.095, 0.074),
+        new THREE.Vector3(-0.04, 0.119, 0.083),
+        new THREE.Vector3(0.045, 0.115, 0.083),
+        new THREE.Vector3(0.105, 0.088, 0.068)
+      ]);
+      const glint = new THREE.Mesh(
+        new THREE.TubeGeometry(glintCurve, 24, 0.0035, 6, false),
+        new THREE.MeshBasicMaterial({ color: 0xe2ad78, transparent: true, opacity: 0.34 })
+      );
+      bean.add(glint);
+
       bean.scale.setScalar(scale || 1);
       return bean;
     }
 
     function createPistachio(scale) {
+      if (!pistachioShellMaps) pistachioShellMaps = createSurfaceMaps("shell");
+      if (!pistachioKernelMaps) pistachioKernelMaps = createSurfaceMaps("kernel");
       const pistachio = new THREE.Group();
+
+      // Pale split hull with a gently tapered almond profile.
+      const shellGeometry = new THREE.SphereGeometry(0.135, 40, 28);
+      const shellPositions = shellGeometry.attributes.position;
+      for (let i = 0; i < shellPositions.count; i += 1) {
+        const x = shellPositions.getX(i);
+        const y = shellPositions.getY(i);
+        const z = shellPositions.getZ(i);
+        const taper = 1 - 0.16 * Math.pow(Math.abs(x) / 0.135, 2);
+        shellPositions.setY(i, y * taper);
+        shellPositions.setZ(i, z * taper);
+      }
+      shellGeometry.computeVertexNormals();
+
       const shell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.13, 22, 16),
-        new THREE.MeshStandardMaterial({ color: 0x6c8150, roughness: 0.52 })
+        shellGeometry,
+        new THREE.MeshPhysicalMaterial({
+          color: 0xd8c39d,
+          map: pistachioShellMaps.map,
+          bumpMap: pistachioShellMaps.bumpMap,
+          bumpScale: 0.012,
+          roughness: 0.82,
+          metalness: 0,
+          clearcoat: 0.06,
+          clearcoatRoughness: 0.7
+        })
       );
-      shell.scale.set(1.15, 0.64, 0.6);
+      shell.scale.set(1.22, 0.68, 0.64);
+      shell.castShadow = true;
+      shell.receiveShadow = true;
       pistachio.add(shell);
 
+      // The green kernel sits proud of the split shell, with visible fibrous grain.
+      const kernelGeometry = new THREE.SphereGeometry(0.105, 40, 28);
+      const kernelPositions = kernelGeometry.attributes.position;
+      for (let i = 0; i < kernelPositions.count; i += 1) {
+        const x = kernelPositions.getX(i);
+        const y = kernelPositions.getY(i);
+        const z = kernelPositions.getZ(i);
+        const taper = 1 - 0.21 * Math.pow(Math.abs(x) / 0.105, 2);
+        kernelPositions.setY(i, y * taper + 0.003 * Math.sin(x * 28));
+        kernelPositions.setZ(i, z * taper);
+      }
+      kernelGeometry.computeVertexNormals();
+
       const kernel = new THREE.Mesh(
-        new THREE.SphereGeometry(0.105, 22, 16),
-        new THREE.MeshStandardMaterial({ color: 0xc7c98b, roughness: 0.58 })
+        kernelGeometry,
+        new THREE.MeshPhysicalMaterial({
+          color: 0xa3b85d,
+          map: pistachioKernelMaps.map,
+          bumpMap: pistachioKernelMaps.bumpMap,
+          bumpScale: 0.009,
+          roughness: 0.76,
+          metalness: 0,
+          clearcoat: 0.08,
+          clearcoatRoughness: 0.65
+        })
       );
-      kernel.scale.set(1.1, 0.55, 0.58);
-      kernel.position.z = 0.035;
+      kernel.scale.set(1.12, 0.58, 0.53);
+      kernel.position.z = 0.048;
+      kernel.castShadow = true;
+      kernel.receiveShadow = true;
       pistachio.add(kernel);
+
+      // Thin ivory shell edges frame the exposed kernel.
+      const shellEdgeMaterial = new THREE.MeshStandardMaterial({
+        color: 0xead9b8,
+        roughness: 0.82
+      });
+      [-1, 1].forEach((side) => {
+        const edgeCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.145, side * 0.043, 0.045),
+          new THREE.Vector3(-0.082, side * 0.064, 0.074),
+          new THREE.Vector3(0, side * 0.063, 0.081),
+          new THREE.Vector3(0.085, side * 0.049, 0.07),
+          new THREE.Vector3(0.145, side * 0.025, 0.045)
+        ]);
+        const edge = new THREE.Mesh(
+          new THREE.TubeGeometry(edgeCurve, 32, 0.0045, 6, false),
+          shellEdgeMaterial
+        );
+        pistachio.add(edge);
+      });
+
+      // A delicate central groove makes the kernel look split and fibrous.
+      const kernelGroove = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.105, 0.004, 0.092),
+        new THREE.Vector3(-0.05, 0.006, 0.102),
+        new THREE.Vector3(0.015, 0.002, 0.103),
+        new THREE.Vector3(0.075, -0.004, 0.087),
+        new THREE.Vector3(0.105, -0.008, 0.066)
+      ]);
+      pistachio.add(new THREE.Mesh(
+        new THREE.TubeGeometry(kernelGroove, 28, 0.003, 6, false),
+        new THREE.MeshStandardMaterial({ color: 0x61733a, roughness: 0.86 })
+      ));
+
       pistachio.scale.setScalar(scale || 1);
       return pistachio;
     }
@@ -585,6 +850,7 @@
         Math.sin(item.phase) * item.radiusZ
       );
       item.object.rotation.set(index * 0.24, index * 0.38, index * 0.16);
+      item.baseRotation = item.object.rotation.clone();
       scene.add(item.object);
       floaters.push(item);
     });
@@ -688,9 +954,10 @@
 
         floaters.forEach((item, index) => {
           const angle = item.phase + elapsed * item.orbitSpeed + heroScrollProgress * 0.22;
-          item.object.rotation.y += delta * item.spin * 1.2;
-          item.object.rotation.x += delta * 0.16;
-          item.object.rotation.z = Math.sin(elapsed * 0.7 + item.phase) * 0.18;
+          // Gentle independent tumble and wobble expose the textured surfaces as they orbit.
+          item.object.rotation.y += delta * item.spin * 1.35;
+          item.object.rotation.x = item.baseRotation.x + Math.sin(elapsed * 0.82 + item.phase) * 0.2;
+          item.object.rotation.z = item.baseRotation.z + Math.cos(elapsed * 0.68 + item.phase * 1.4) * 0.22;
           let orbitX = Math.cos(angle) * item.radiusX;
           let orbitZ = Math.sin(angle) * item.radiusZ;
 
