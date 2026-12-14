@@ -235,7 +235,6 @@
             y - lobeHeight * 0.72
           );
           context.lineWidth = 3;
-          context.strokeStyle = "rgba(126, seventy, 44, 0.0)";
           context.strokeStyle = "rgba(126,70,44,0.42)";
           context.stroke();
 
