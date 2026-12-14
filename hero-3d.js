@@ -30,12 +30,23 @@
   let cup;
   let steamGroup;
   let floaters = [];
-  let pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  let pointer = {
+    yaw: -0.2,
+    targetYaw: -0.2,
+    pitch: 0,
+    targetPitch: 0,
+    dragging: false,
+    pointerId: null,
+    lastClientX: 0,
+    lastClientY: 0
+  };
   let resizeHandler;
   let visibilityHandler;
   let reducedMotionHandler;
   let pointerMoveHandler;
   let pointerLeaveHandler;
+  let pointerDownHandler;
+  let pointerUpHandler;
   let scrollHandler;
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -112,135 +123,171 @@
       context.arc(512, 512, 506, 0, Math.PI * 2);
       context.clip();
 
-      // Deep espresso crema with a warm caramel highlight in the centre.
-      const coffee = context.createRadialGradient(430, 360, 45, 512, 512, 660);
-      coffee.addColorStop(0, "#dba875");
-      coffee.addColorStop(0.25, "#bd8050");
-      coffee.addColorStop(0.57, "#874b2d");
-      coffee.addColorStop(0.84, "#562b1b");
+      // Espresso crema: darker at the edge, warm and softly illuminated near the centre.
+      const coffee = context.createRadialGradient(438, 350, 35, 512, 512, 690);
+      coffee.addColorStop(0, "#d9a574");
+      coffee.addColorStop(0.2, "#bd8051");
+      coffee.addColorStop(0.48, "#985a37");
+      coffee.addColorStop(0.76, "#68351f");
       coffee.addColorStop(1, "#32170f");
       context.fillStyle = coffee;
       context.fillRect(0, 0, 1024, 1024);
 
-      const crema = context.createRadialGradient(512, 505, 310, 512, 512, 510);
-      crema.addColorStop(0, "rgba(255,228,190,0)");
-      crema.addColorStop(0.72, "rgba(255,221,181,0.05)");
-      crema.addColorStop(0.91, "rgba(238,177,116,0.28)");
-      crema.addColorStop(1, "rgba(35,15,9,0.68)");
+      const crema = context.createRadialGradient(512, 500, 280, 512, 512, 520);
+      crema.addColorStop(0, "rgba(255,231,198,0)");
+      crema.addColorStop(0.72, "rgba(255,221,184,0.035)");
+      crema.addColorStop(0.91, "rgba(233,170,111,0.22)");
+      crema.addColorStop(1, "rgba(35,15,9,0.72)");
       context.fillStyle = crema;
       context.fillRect(0, 0, 1024, 1024);
 
-      // Fine crema freckles around the outer ring, leaving the latte-art area clean.
-      for (let i = 0; i < 150; i += 1) {
+      // A restrained crema ring and tiny natural bubbles keep the surface from looking flat.
+      for (let i = 0; i < 210; i += 1) {
         const angle = i * 2.3999632297;
-        const radius = 390 + ((i * 29) % 95);
+        const radius = 375 + ((i * 31) % 116);
         const x = 512 + Math.cos(angle) * radius;
         const y = 512 + Math.sin(angle) * radius;
+        const insideArt = x > 315 && x < 710 && y > 245 && y < 850;
+        if (insideArt) continue;
         context.beginPath();
-        context.fillStyle = i % 2 === 0 ? "rgba(255,240,218,0.2)" : "rgba(42,18,10,0.17)";
-        context.arc(x, y, 1.2 + ((i * 7) % 5) * 0.35, 0, Math.PI * 2);
+        context.fillStyle = i % 3 === 0 ? "rgba(255,241,220,0.18)" : "rgba(49,22,12,0.15)";
+        context.arc(x, y, 1 + ((i * 7) % 4) * 0.32, 0, Math.PI * 2);
         context.fill();
       }
-
-      const foam = context.createLinearGradient(360, 230, 690, 820);
-      foam.addColorStop(0, "#fffef5");
-      foam.addColorStop(0.44, "#fff2dc");
-      foam.addColorStop(0.82, "#f1d5ad");
-      foam.addColorStop(1, "#dcb98c");
 
       context.lineCap = "round";
       context.lineJoin = "round";
 
-      // A clear rosetta: layered leaves flowing into the heart, with dark crema channels.
+      // Soft microfoam body: a tapered leaf, not a heart or a drawn cartoon outline.
+      const foam = context.createLinearGradient(350, 250, 690, 830);
+      foam.addColorStop(0, "#fffdf4");
+      foam.addColorStop(0.38, "#fff5e4");
+      foam.addColorStop(0.74, "#f3dfc2");
+      foam.addColorStop(1, "#e5c49c");
+
       context.save();
-      context.shadowColor = "rgba(255,245,222,0.2)";
-      context.shadowBlur = 12;
+      context.shadowColor = "rgba(255,240,215,0.18)";
+      context.shadowBlur = 16;
       context.beginPath();
-      context.moveTo(512, 800);
-      context.bezierCurveTo(465, 708, 405, 614, 382, 510);
-      context.bezierCurveTo(360, 409, 423, 348, 512, 320);
-      context.bezierCurveTo(601, 348, 664, 409, 642, 510);
-      context.bezierCurveTo(619, 614, 559, 708, 512, 800);
+      context.moveTo(512, 830);
+      context.bezierCurveTo(462, 745, 352, 650, 337, 523);
+      context.bezierCurveTo(320, 402, 408, 292, 512, 258);
+      context.bezierCurveTo(616, 292, 704, 402, 687, 523);
+      context.bezierCurveTo(672, 650, 562, 745, 512, 830);
       context.closePath();
       context.fillStyle = foam;
       context.fill();
       context.restore();
 
-      // Alternating feather leaves, each with a little espresso channel for definition.
-      for (let i = 0; i < 6; i += 1) {
-        const y = 680 - i * 58;
-        const spread = 112 - i * 7;
+      // Classic rosetta feathering: alternating milk leaves separated by fine crema channels.
+      for (let i = 0; i < 11; i += 1) {
+        const progress = (i + 1) / 12;
+        const y = 724 - i * 39;
+        const spread = 28 + Math.sin(progress * Math.PI) * 126;
+        const lobeHeight = 48 - Math.abs(0.5 - progress) * 9;
+
         for (const side of [-1, 1]) {
+          const offset = side < 0 ? -2 : 2;
+          const leaf = context.createLinearGradient(
+            512,
+            y - 28,
+            512 + side * spread,
+            y + 34
+          );
+          leaf.addColorStop(0, i % 2 === 0 ? "#fffdf5" : "#fff7e8");
+          leaf.addColorStop(0.55, "#f8e9d2");
+          leaf.addColorStop(1, "#e9cba7");
+
           context.beginPath();
-          context.moveTo(512, y + 36);
+          context.moveTo(512, y + 19 + offset);
           context.bezierCurveTo(
-            512 + side * 26, y + 5,
-            512 + side * (spread - 12), y - 2,
-            512 + side * spread, y - 48
+            512 + side * spread * 0.26,
+            y + 9,
+            512 + side * spread * 0.72,
+            y - lobeHeight * 0.2,
+            512 + side * spread,
+            y - lobeHeight * 0.72
           );
           context.bezierCurveTo(
-            512 + side * (spread - 35), y - 37,
-            512 + side * 40, y - 3,
-            512, y + 36
+            512 + side * spread * 0.73,
+            y - 5,
+            512 + side * spread * 0.31,
+            y + lobeHeight * 0.2,
+            512,
+            y + 28 + offset
           );
           context.closePath();
-          context.fillStyle = i % 2 === 0 ? "#fffdf2" : "#f5e4c9";
-          context.globalAlpha = 0.97;
+          context.fillStyle = leaf;
+          context.shadowColor = "rgba(77,39,21,0.12)";
+          context.shadowBlur = 5;
           context.fill();
-          context.globalAlpha = 0.62;
-          context.lineWidth = 4;
-          context.strokeStyle = "#9c603b";
+          context.shadowBlur = 0;
+
+          // Fine caramel edge: this reads as crema between milk ribbons, not an ink outline.
+          context.beginPath();
+          context.moveTo(512 + side * 5, y + 16);
+          context.bezierCurveTo(
+            512 + side * spread * 0.3,
+            y + 7,
+            512 + side * spread * 0.77,
+            y - 13,
+            512 + side * spread * 0.98,
+            y - lobeHeight * 0.72
+          );
+          context.lineWidth = 3;
+          context.strokeStyle = "rgba(126, seventy, 44, 0.0)";
+          context.strokeStyle = "rgba(126,70,44,0.42)";
+          context.stroke();
+
+          // A soft milk highlight follows each feather and gives it a poured, rounded edge.
+          context.beginPath();
+          context.moveTo(512 + side * 7, y + 11);
+          context.quadraticCurveTo(
+            512 + side * spread * 0.52,
+            y - 4,
+            512 + side * spread * 0.84,
+            y - lobeHeight * 0.58
+          );
+          context.lineWidth = 2.2;
+          context.strokeStyle = "rgba(255,255,246,0.62)";
           context.stroke();
         }
       }
-      context.globalAlpha = 1;
 
-      // Crisp central heart, deliberately larger and brighter so it reads on mobile.
-      const heart = context.createLinearGradient(390, 300, 650, 705);
-      heart.addColorStop(0, "#fffef8");
-      heart.addColorStop(0.55, "#fff1d9");
-      heart.addColorStop(1, "#e9c99f");
+      // The pull-through vein: one delicate, slightly organic line running to the leaf tip.
+      const spine = context.createLinearGradient(512, 255, 512, 832);
+      spine.addColorStop(0, "rgba(255,255,246,0.86)");
+      spine.addColorStop(0.48, "rgba(255,249,234,0.96)");
+      spine.addColorStop(1, "rgba(238,211,176,0.92)");
       context.beginPath();
-      context.moveTo(512, 690);
-      context.bezierCurveTo(445, 628, 322, 548, 315, 430);
-      context.bezierCurveTo(307, 322, 432, 276, 512, 390);
-      context.bezierCurveTo(592, 276, 717, 322, 709, 430);
-      context.bezierCurveTo(702, 548, 579, 628, 512, 690);
-      context.closePath();
-      context.fillStyle = heart;
-      context.shadowColor = "rgba(255,247,228,0.35)";
-      context.shadowBlur = 18;
-      context.fill();
+      context.moveTo(512, 824);
+      context.bezierCurveTo(500, 690, 523, 560, 511, 430);
+      context.bezierCurveTo(505, 355, 512, 302, 512, 265);
+      context.lineWidth = 10;
+      context.strokeStyle = spine;
+      context.shadowColor = "rgba(255,249,230,0.28)";
+      context.shadowBlur = 8;
+      context.stroke();
       context.shadowBlur = 0;
-      context.lineWidth = 9;
-      context.strokeStyle = "rgba(255,253,244,0.98)";
-      context.stroke();
 
-      // Inner heart contour and the final milk-pour tail.
-      context.beginPath();
-      context.moveTo(512, 635);
-      context.bezierCurveTo(458, 585, 383, 516, 379, 438);
-      context.bezierCurveTo(376, 381, 438, 352, 512, 441);
-      context.bezierCurveTo(586, 352, 648, 381, 645, 438);
-      context.bezierCurveTo(641, 516, 566, 585, 512, 635);
-      context.lineWidth = 7;
-      context.strokeStyle = "rgba(255,255,247,0.82)";
-      context.stroke();
+      // A few tiny, low-contrast microfoam flecks add surface detail without visual noise.
+      for (let i = 0; i < 115; i += 1) {
+        const x = 512 + Math.sin(i * 12.9898) * 118;
+        const y = 505 + Math.cos(i * 7.233) * 222;
+        const normalized = ((x - 512) * (x - 512)) / (155 * 155) +
+          ((y - 530) * (y - 530)) / (300 * 300);
+        if (normalized > 1) continue;
+        context.beginPath();
+        context.fillStyle = i % 2 === 0 ? "rgba(255,255,248,0.2)" : "rgba(151,91,54,0.1)";
+        context.arc(x, y, 0.8 + (i % 3) * 0.35, 0, Math.PI * 2);
+        context.fill();
+      }
 
-      context.beginPath();
-      context.moveTo(512, 790);
-      context.bezierCurveTo(488, 833, 470, 847, 454, 854);
-      context.moveTo(512, 790);
-      context.bezierCurveTo(536, 833, 554, 847, 570, 854);
-      context.lineWidth = 7;
-      context.strokeStyle = "#f8e7ca";
-      context.stroke();
-
-      // Thin dark crema ring gives the white art a sharper silhouette.
+      // Natural crema edge around the cup's inner surface.
       context.beginPath();
       context.arc(512, 512, 494, 0, Math.PI * 2);
-      context.lineWidth = 14;
-      context.strokeStyle = "rgba(61,27,15,0.48)";
+      context.lineWidth = 13;
+      context.strokeStyle = "rgba(61,27,15,0.43)";
       context.stroke();
       context.restore();
 
@@ -594,13 +641,14 @@
       if (!reducedMotion.matches) elapsed += delta;
 
       if (!reducedMotion.matches) {
-        pointer.x += (pointer.targetX - pointer.x) * 0.055;
-        pointer.y += (pointer.targetY - pointer.y) * 0.055;
+        // Smoothly follow the user's 360-degree yaw and gentle vertical tilt.
+        pointer.yaw += (pointer.targetYaw - pointer.yaw) * 0.12;
+        pointer.pitch += (pointer.targetPitch - pointer.pitch) * 0.12;
 
         const scrollTurn = heroScrollProgress * 0.52;
-        cup.rotation.y = -0.2 + pointer.x * 0.2 + Math.sin(elapsed * 0.3) * 0.085 + scrollTurn;
-        cup.rotation.x = 0.18 - pointer.y * 0.12 + Math.sin(elapsed * 0.62) * 0.025 + heroScrollProgress * 0.045;
-        cup.rotation.z = pointer.x * -0.03;
+        cup.rotation.y = pointer.yaw + Math.sin(elapsed * 0.3) * 0.028 + scrollTurn;
+        cup.rotation.x = 0.18 + pointer.pitch + Math.sin(elapsed * 0.62) * 0.018 + heroScrollProgress * 0.045;
+        cup.rotation.z = clamp(pointer.pitch * -0.075, -0.08, 0.08);
         cup.position.y = -0.08 + Math.sin(elapsed * 0.88) * 0.055 + heroScrollProgress * 0.12;
 
         steamGroup.children.forEach((mesh) => {
@@ -660,23 +708,75 @@
       if (reducedMotion.matches) return;
       const rect = mount.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const nextX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      const nextY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-      const strength = coarsePointer.matches ? 0.42 : 1;
-      pointer.targetX = clamp(nextX, -1, 1) * strength;
-      pointer.targetY = clamp(nextY, -1, 1) * strength;
+
+      // Mouse hover maps the full stage width to a complete 360-degree rotation.
+      if (event.pointerType === "mouse" && !pointer.dragging) {
+        const normalizedX = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        const normalizedY = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+        pointer.targetYaw = -0.2 + (normalizedX - 0.5) * Math.PI * 2;
+        pointer.targetPitch = clamp((0.5 - normalizedY) * 0.92, -0.48, 0.48);
+        return;
+      }
+
+      // Touch and click-drag use incremental movement, so the cup can keep spinning past 360 degrees.
+      if (!pointer.dragging || event.pointerId !== pointer.pointerId) return;
+      const deltaX = event.clientX - pointer.lastClientX;
+      const deltaY = event.clientY - pointer.lastClientY;
+      pointer.lastClientX = event.clientX;
+      pointer.lastClientY = event.clientY;
+      pointer.targetYaw += (deltaX / rect.width) * Math.PI * 2;
+      pointer.targetPitch = clamp(
+        pointer.targetPitch + (deltaY / rect.height) * 1.05,
+        -0.72,
+        0.72
+      );
     }
 
-    function resetPointer() {
-      pointer.targetX = 0;
-      pointer.targetY = 0;
+    function beginPointerInteraction(event) {
+      if (reducedMotion.matches) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+
+      pointer.dragging = true;
+      pointer.pointerId = event.pointerId;
+      pointer.lastClientX = event.clientX;
+      pointer.lastClientY = event.clientY;
+      mount.classList.add("is-dragging");
+
+      if (typeof mount.setPointerCapture === "function") {
+        try {
+          mount.setPointerCapture(event.pointerId);
+        } catch (error) {
+          // Pointer capture is an enhancement; ordinary pointer events still work without it.
+        }
+      }
+    }
+
+    function endPointerInteraction(event) {
+      if (!pointer.dragging || event.pointerId !== pointer.pointerId) return;
+      pointer.dragging = false;
+      pointer.pointerId = null;
+      mount.classList.remove("is-dragging");
+
+      // After a mouse drag, continue responding to hover; touch keeps the chosen viewing angle.
+      if (event.pointerType === "mouse") updatePointer(event);
+    }
+
+    function leavePointer() {
+      if (pointer.dragging) return;
+      pointer.targetPitch = 0;
+      mount.classList.remove("is-dragging");
     }
 
     pointerMoveHandler = updatePointer;
-    pointerLeaveHandler = resetPointer;
+    pointerLeaveHandler = leavePointer;
+    pointerDownHandler = beginPointerInteraction;
+    pointerUpHandler = endPointerInteraction;
     mount.addEventListener("pointermove", pointerMoveHandler, { passive: true });
+    mount.addEventListener("pointerdown", pointerDownHandler, { passive: true });
+    mount.addEventListener("pointerup", pointerUpHandler, { passive: true });
+    mount.addEventListener("pointercancel", pointerUpHandler, { passive: true });
+    mount.addEventListener("lostpointercapture", pointerUpHandler, { passive: true });
     mount.addEventListener("pointerleave", pointerLeaveHandler, { passive: true });
-    mount.addEventListener("pointercancel", pointerLeaveHandler, { passive: true });
 
     resizeHandler = resize;
     window.addEventListener("resize", resizeHandler, { passive: true });
@@ -749,8 +849,11 @@
       document.removeEventListener("visibilitychange", visibilityHandler);
       reducedMotion.removeEventListener("change", reducedMotionHandler);
       mount.removeEventListener("pointermove", pointerMoveHandler);
+      mount.removeEventListener("pointerdown", pointerDownHandler);
+      mount.removeEventListener("pointerup", pointerUpHandler);
+      mount.removeEventListener("pointercancel", pointerUpHandler);
+      mount.removeEventListener("lostpointercapture", pointerUpHandler);
       mount.removeEventListener("pointerleave", pointerLeaveHandler);
-      mount.removeEventListener("pointercancel", pointerLeaveHandler);
       scene.traverse((object) => {
         if (object.geometry) object.geometry.dispose();
         if (object.material) {
