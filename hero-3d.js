@@ -254,6 +254,7 @@
 
     cup = new THREE.Group();
     cup.position.y = -0.08;
+    cup.scale.setScalar(1.07);
     scene.add(cup);
 
     const ceramic = new THREE.MeshPhysicalMaterial({
