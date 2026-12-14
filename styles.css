@@ -1691,3 +1691,15 @@ body.rtl .scroll-cue {
     transition: none !important;
   }
 }
+
+
+/* 360-degree cup interaction: clear drag affordance, with vertical page scrolling preserved on touch. */
+.hero-3d-stage {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-3d-stage.is-dragging { cursor: grabbing; }
+@media (pointer: coarse) {
+  .hero-3d-stage { cursor: default; }
+}
