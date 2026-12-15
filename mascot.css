@@ -1,0 +1,182 @@
+
+/* HUMMUS mascot companion — one restrained character, with section-specific motion. */
+.hummus-mascot {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: clamp(10px, 1.8vw, 24px);
+  bottom: clamp(10px, 2vh, 22px);
+  width: clamp(74px, 7vw, 104px);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0) scale(.96);
+  pointer-events: none;
+  isolation: isolate;
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility .45s;
+}
+.hummus-mascot::before {
+  position: absolute;
+  z-index: -1;
+  inset: 42% -28% 2%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(194,135,83,.3), rgba(194,135,83,0) 68%);
+  filter: blur(12px);
+  content: "";
+}
+.hummus-mascot.is-ready {
+  opacity: .96;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hummus-mascot.is-paused {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 12px, 0) scale(.94);
+}
+.hummus-mascot__figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform-origin: 50% 84%;
+  animation: hummus-mascot-idle 5.4s ease-in-out infinite;
+}
+.hummus-mascot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 13px 18px rgba(0,0,0,.34));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hummus-mascot__bean {
+  position: absolute;
+  z-index: -1;
+  width: 9px;
+  height: 13px;
+  border: 1px solid rgba(224,190,142,.68);
+  border-radius: 55% 45% 58% 42%;
+  background: linear-gradient(145deg, #d3a06a, #7b4b2e);
+  box-shadow: 0 4px 10px rgba(0,0,0,.24);
+  opacity: 0;
+  transform: scale(.7) rotate(22deg);
+}
+.hummus-mascot__bean--one { top: 31%; inset-inline-start: -8%; }
+.hummus-mascot__bean--two { top: 47%; inset-inline-end: -9%; width: 7px; height: 10px; }
+.hummus-mascot__bubble {
+  position: absolute;
+  inset-inline-end: calc(100% - 5px);
+  top: 23%;
+  width: max-content;
+  max-width: 156px;
+  padding: 8px 11px;
+  border: 1px solid rgba(213,160,108,.52);
+  border-radius: 14px 14px 4px 14px;
+  background: rgba(31,19,12,.94);
+  box-shadow: 0 10px 28px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.05);
+  color: #f0ddc5;
+  font: 600 10px/1.5 var(--body, "DM Sans", sans-serif);
+  letter-spacing: .015em;
+  text-align: start;
+  opacity: 0;
+  transform: translate3d(0, 7px, 0) scale(.97);
+  transform-origin: 100% 100%;
+  transition: opacity .24s ease, transform .32s cubic-bezier(.2,.7,.2,1);
+}
+.hummus-mascot.is-speaking .hummus-mascot__bubble {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hummus-mascot[data-scene="home"] .hummus-mascot__figure { animation-name: hummus-mascot-welcome; }
+.hummus-mascot[data-scene="manifesto"] .hummus-mascot__figure { animation-name: hummus-mascot-sway; }
+.hummus-mascot[data-scene="day"] .hummus-mascot__figure { animation-name: hummus-mascot-day; }
+.hummus-mascot[data-scene="menu"] .hummus-mascot__figure { animation-name: hummus-mascot-present; }
+.hummus-mascot[data-scene="signature"] .hummus-mascot__figure { animation-name: hummus-mascot-spark; }
+.hummus-mascot[data-scene="bakery"] .hummus-mascot__figure { animation-name: hummus-mascot-bake; }
+.hummus-mascot[data-scene="story"] .hummus-mascot__figure { animation-name: hummus-mascot-story; }
+.hummus-mascot[data-scene="visit"] .hummus-mascot__figure { animation-name: hummus-mascot-goodbye; }
+.hummus-mascot[data-scene="menu"] .hummus-mascot__bean,
+.hummus-mascot[data-scene="signature"] .hummus-mascot__bean,
+.hummus-mascot[data-scene="bakery"] .hummus-mascot__bean {
+  opacity: .82;
+  animation: hummus-bean-drift 3.6s ease-in-out infinite;
+}
+.hummus-mascot[data-scene="menu"] .hummus-mascot__bean--two,
+.hummus-mascot[data-scene="signature"] .hummus-mascot__bean--two,
+.hummus-mascot[data-scene="bakery"] .hummus-mascot__bean--two {
+  animation-delay: -1.7s;
+}
+@keyframes hummus-mascot-idle {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+@keyframes hummus-mascot-welcome {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  45% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes hummus-mascot-sway {
+  0%,100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-6px) rotate(-3deg); }
+}
+@keyframes hummus-mascot-day {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  35% { transform: translateY(-12px) rotate(1deg); }
+  70% { transform: translateY(-4px) rotate(-1deg); }
+}
+@keyframes hummus-mascot-present {
+  0%,100% { transform: translateY(0) rotate(2deg); }
+  30% { transform: translateY(-5px) rotate(-4deg); }
+  65% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes hummus-mascot-spark {
+  0%,100% { transform: translateY(0) rotate(-2deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(3deg) scale(1.025); }
+}
+@keyframes hummus-mascot-bake {
+  0%,100% { transform: translateY(0) rotate(0); }
+  24% { transform: translateY(-8px) rotate(-3deg); }
+  48% { transform: translateY(0) rotate(2deg); }
+  72% { transform: translateY(-4px) rotate(-1deg); }
+}
+@keyframes hummus-mascot-story {
+  0%,100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-6px) rotate(-3deg); }
+}
+@keyframes hummus-mascot-goodbye {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  35% { transform: translateY(-8px) rotate(5deg); }
+  70% { transform: translateY(-3px) rotate(-4deg); }
+}
+@keyframes hummus-bean-drift {
+  0%,100% { transform: translateY(2px) rotate(18deg) scale(.9); }
+  50% { transform: translateY(-11px) rotate(42deg) scale(1.05); }
+}
+@media (max-width: 600px) {
+  .hummus-mascot {
+    inset-inline-end: 8px;
+    bottom: 8px;
+    width: clamp(58px, 17vw, 74px);
+  }
+  .hummus-mascot__bubble {
+    top: auto;
+    bottom: 73%;
+    max-width: min(150px, calc(100vw - 106px));
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+  .hummus-mascot__bean { width: 7px; height: 10px; }
+}
+@media (max-height: 520px) and (min-width: 601px) {
+  .hummus-mascot { width: 62px; bottom: 8px; }
+  .hummus-mascot__bubble { max-width: 130px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hummus-mascot,
+  .hummus-mascot__figure,
+  .hummus-mascot__bean,
+  .hummus-mascot__bubble {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hummus-mascot.is-ready { transform: none; }
+}
