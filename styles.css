@@ -2027,3 +2027,60 @@ html {
     transition: none !important;
   }
 }
+
+
+/* Hero composition refinement — keep the headline readable without forcing extra lines. */
+@media (min-width: 1051px) {
+  .hero {
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+    gap: clamp(14px, 2vw, 30px);
+    padding-top: clamp(58px, 7vh, 96px);
+    padding-bottom: clamp(52px, 6vh, 82px);
+  }
+  .hero h1 {
+    font-size: clamp(72px, 6.8vw, 110px);
+    line-height: .85;
+    margin: 20px 0 22px;
+  }
+  .hero-art {
+    min-height: clamp(520px, 47vw, 630px);
+  }
+  .hero-3d-stage {
+    width: min(108%, 680px);
+    height: clamp(500px, 47vw, 630px);
+    transform: none;
+  }
+  .hero-copy-meta {
+    margin-top: clamp(24px, 4vh, 48px);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 1050px) {
+  .hero {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: 10px;
+    padding: 70px 32px 64px;
+  }
+  .hero h1 {
+    font-size: clamp(62px, 7.2vw, 78px);
+    line-height: .86;
+    margin: 18px 0 22px;
+  }
+  .hero-3d-stage {
+    width: 112%;
+    height: clamp(470px, 54vw, 560px);
+  }
+  .hero-art {
+    min-height: clamp(470px, 54vw, 560px);
+  }
+  .hero-copy-meta {
+    margin-top: 30px;
+  }
+}
+
+/* The main headline already carries the message; avoid repeating it beneath the cup on phones. */
+@media (max-width: 700px) {
+  .hero-note {
+    display: none;
+  }
+}
