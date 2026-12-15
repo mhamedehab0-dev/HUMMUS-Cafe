@@ -1917,20 +1917,6 @@ html {
   box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.09);
   content: "";
 }
-.productvisual::after {
-  position: absolute;
-  z-index: 2;
-  top: 9px;
-  inset-inline-end: 10px;
-  width: 8px;
-  height: 11px;
-  border: 1px solid rgba(236,196,143,.7);
-  border-radius: 55% 45% 58% 42%;
-  background: linear-gradient(145deg, #d9a66f, #80502f);
-  box-shadow: 0 3px 8px rgba(0,0,0,.22);
-  content: "";
-  opacity: .86;
-}
 .productvisual > img {
   display: block;
   width: 104px;
@@ -2023,12 +2009,6 @@ html {
   .productvisual > img {
     width: 82px;
     height: 82px;
-  }
-  .productvisual::after {
-    top: 6px;
-    inset-inline-end: 7px;
-    width: 7px;
-    height: 9px;
   }
   .storyimage {
     min-height: 280px;
