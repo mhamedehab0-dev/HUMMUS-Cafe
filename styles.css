@@ -1892,3 +1892,158 @@ html {
     transition: none !important;
   }
 }
+
+
+/* Brand refinement: product photography gets a consistent editorial halo. */
+.productvisual {
+  position: relative;
+  display: grid;
+  width: 116px;
+  height: 116px;
+  flex: none;
+  place-items: center;
+  isolation: isolate;
+}
+.productvisual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border: 1px solid rgba(218,174,126,.52);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255,238,207,.17), transparent 38%),
+    radial-gradient(circle at 72% 78%, rgba(213,141,80,.2), transparent 52%),
+    linear-gradient(145deg, rgba(255,243,224,.075), rgba(49,28,17,.18));
+  box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.09);
+  content: "";
+}
+.productvisual::after {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  inset-inline-end: 10px;
+  width: 8px;
+  height: 11px;
+  border: 1px solid rgba(236,196,143,.7);
+  border-radius: 55% 45% 58% 42%;
+  background: linear-gradient(145deg, #d9a66f, #80502f);
+  box-shadow: 0 3px 8px rgba(0,0,0,.22);
+  content: "";
+  opacity: .86;
+}
+.productvisual > img {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(232,190,143,.82);
+  border-radius: 50%;
+  object-fit: cover;
+  filter: saturate(.96) contrast(1.02);
+  box-shadow: 0 7px 18px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.14);
+  transition: transform .45s ease, filter .35s ease;
+}
+.product:hover .productvisual > img {
+  transform: scale(1.045);
+  filter: saturate(1.06) contrast(1.035);
+}
+.product.image-missing .productvisual { display: none; }
+.product-featured .productvisual::before {
+  border-color: rgba(197,200,148,.75);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255,246,218,.18), transparent 38%),
+    radial-gradient(circle at 72% 78%, rgba(170,184,118,.2), transparent 52%),
+    linear-gradient(145deg, rgba(221,223,176,.09), rgba(49,28,17,.18));
+}
+
+/* Keep the story illustration expressive but art-directed, not mascot-led. */
+.storyimage {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  padding: clamp(10px, 1.8vw, 20px);
+  place-items: center;
+  border: 1px solid rgba(113,72,41,.32);
+  border-radius: 34px 34px 46% 46%;
+  background:
+    radial-gradient(ellipse at 52% 44%, rgba(255,247,224,.68), transparent 58%),
+    radial-gradient(ellipse at 18% 90%, rgba(168,124,81,.2), transparent 42%),
+    linear-gradient(145deg, rgba(246,225,198,.48), rgba(195,158,119,.14));
+  box-shadow: 0 24px 52px rgba(77,48,26,.14), inset 0 1px rgba(255,255,255,.38);
+  isolation: isolate;
+}
+.storyimage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 8%;
+  border: 1px solid rgba(125,82,49,.22);
+  border-radius: 48% 52% 42% 58%;
+  transform: rotate(-8deg);
+  content: "";
+  pointer-events: none;
+}
+.storyimage img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  border-radius: 26px;
+  mix-blend-mode: multiply;
+  filter: sepia(.12) contrast(1.035) saturate(.96);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+.storyimage:hover img {
+  transform: translateY(-3px) scale(1.015);
+  filter: sepia(.08) contrast(1.055) saturate(1.02);
+}
+.storynote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+.storynote::before {
+  width: 22px;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+  content: "";
+  opacity: .7;
+}
+.hero-copy > p {
+  max-width: 470px;
+  color: #dfcdb9;
+  line-height: 1.95;
+}
+@media (max-width: 700px) {
+  .productvisual {
+    width: 90px;
+    height: 90px;
+  }
+  .productvisual > img {
+    width: 82px;
+    height: 82px;
+  }
+  .productvisual::after {
+    top: 6px;
+    inset-inline-end: 7px;
+    width: 7px;
+    height: 9px;
+  }
+  .storyimage {
+    min-height: 280px;
+    padding: 9px;
+    border-radius: 26px 26px 42% 42%;
+  }
+  .storyimage img {
+    height: 260px;
+    border-radius: 20px;
+  }
+  .storynote { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyimage img,
+  .productvisual > img {
+    transition: none !important;
+  }
+}
